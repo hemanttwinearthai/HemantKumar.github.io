@@ -1,1412 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hemant Kumar | Elite Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #1e3a8a; /* Deep Blue */
-            --secondary-color: #f59e0b; /* Amber Gold */
-            --accent-color: #6b7280; /* Gray */
-            --text-color: #1f2937; /* Dark Gray */
-            --bg-color: #f3f4f6; /* Light Gray */
-            --card-bg: #ffffff;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.7;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        .dark-mode {
-            background: #1f2937;
-            color: #e5e7eb;
-        }
-
-        /* Scroll Progress */
-        .scroll-progress {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 0;profile.jpg.jpeg
-            height: 4px;
-            background: var(--secondary-color);
-            z-index: 1001;
-            transition: width 0.3s ease;
-        }
-
-        /* Navigation */
-        nav {
-            background: var(--card-bg);profile.jpg.jpeg
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-            transition: all 0.3s ease;
-        }
-
-        .dark-mode nav {
-            background: #1f2937;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            transition: color 0.3s ease;
-        }
-
-        .dark-mode .logo {
-            color: var(--secondary-color);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-color);
-            font-weight: 600;
-            font-size: 1rem;
-            text-transform: uppercase;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .dark-mode .nav-links a {
-            color: #e5e7eb;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -6px;
-            left: 0;
-            background: var(--secondary-color);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-links a:hover {
-            color: var(--secondary-color);
-        }
-
-        .nav-icons {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .nav-icons button {
-            background: none;
-            border: none;
-            font-size: 1.2rem;
-            color: var(--text-color);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .dark-mode .nav-icons button {
-            color: #e5e7eb;
-        }
-
-        .nav-icons button:hover {
-            color: var(--secondary-color);
-            transform: scale(1.1);
-        }
-
-        .menu-toggle {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Search Modal */
-        .search-modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .search-modal-content {
-            background: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 10px;
-            width: 90%;
-            max-width: 400px;
-            position: relative;
-        }
-
-        .dark-mode .search-modal-content {
-            background: #1f2937;
-        }
-
-        .search-modal-close {
-            position: absolute;
-            top: 0.5rem;
-            right: 0.5rem;
-            font-size: 1.2rem;
-            cursor: pointer;
-            color: var(--text-color);
-        }
-
-        .dark-mode .search-modal-close {
-            color: #e5e7eb;
-        }
-
-        .search-modal-close:hover {
-            color: var(--secondary-color);
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 0.8rem;
-            font-size: 1rem;
-            border: 2px solid var(--accent-color);
-            border-radius: 8px;
-            background: transparent;
-            color: var(--text-color);
-        }
-
-        .dark-mode .search-input {
-            border-color: #6b7280;
-            color: #e5e7eb;
-        }
-
-        .search-input:focus {
-            border-color: var(--secondary-color);
-            outline: none;
-        }
-
-        .search-results {
-            margin-top: 1rem;
-            max-height: 200px;
-            overflow-y: auto;
-        }
-
-        .search-result-item {
-            padding: 0.5rem;
-            border-bottom: 1px solid var(--accent-color);
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        .dark-mode .search-result-item {
-            border-color: #6b7280;
-        }
-
-        .search-result-item:hover {
-            background: var(--secondary-color);
-            color: var(--primary-color);
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 6rem 2rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2rem;
-            min-height: 100vh;
-            position: relative;
-            text-align: center;
-            background: linear-gradient(135deg, #e5e7eb, var(--bg-color));
-        }
-
-        .dark-mode .hero {
-            background: linear-gradient(135deg, #374151, #1f2937);
-        }
-
-        #three-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-        }
-
-        .profile-container {
-            width: 220px;
-            height: 220px;
-            position: relative;
-            perspective: 1000px;
-            border-radius: 50%;
-            overflow: hidden;
-            box-shadow: 0 0 30px rgba(0, 0, 0, 0.2);
-            background: radial-gradient(circle, rgba(245, 158, 11, 0.2), transparent);
-        }
-
-        .profile-img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 6px solid var(--primary-color);
-            transition: transform 0.5s ease, box-shadow 0.5s ease;
-            animation: borderPulse 2s infinite ease-in-out;
-        }
-
-        @keyframes borderPulse {
-            0%, 100% { 
-                border-color: var(--primary-color); 
-                box-shadow: 0 0 20px var(--primary-color); 
-            }
-            50% { 
-                border-color: var(--secondary-color); 
-                box-shadow: 0 0 20px var(--secondary-color); 
-            }
-        }
-
-        .dark-mode .profile-img {
-            border-color: var(--secondary-color);
-        }
-
-        .profile-container:hover .profile-img {
-            transform: scale(1.1) rotateY(15deg);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .hero-content {
-            max-width: 600px;
-        }
-
-        .hero-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        .dark-mode .hero-title {
-            color: var(--secondary-color);
-            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-        }
-
-        .hero-subtitle {
-            font-size: 1.2rem;
-            font-weight: 400;
-            color: var(--accent-color);
-            margin-bottom: 1rem;
-        }
-
-        .dark-mode .hero-subtitle {
-            color: #9ca3af;
-        }
-
-        .typed-text {
-            font-size: 1.2rem;
-            color: var(--secondary-color);
-            font-weight: 600;
-        }
-
-        .hero-text {
-            font-size: 1rem;
-            color: #4b5563;
-            margin-bottom: 1.5rem;
-        }
-
-        .dark-mode .hero-text {
-            color: #d1d5db;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .social-links a {
-            font-size: 1.5rem;
-            color: var(--primary-color);
-            transition: all 0.3s ease;
-        }
-
-        .dark-mode .social-links a {
-            color: var(--secondary-color);
-        }
-
-        .social-links a:hover {
-            color: var(--secondary-color);
-            transform: scale(1.2);
-        }
-
-        .download-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--primary-color);
-            color: #ffffff;
-            padding: 0.8rem 1.5rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .dark-mode .download-btn {
-            background: var(--secondary-color);
-            color: var(--primary-color);
-        }
-
-        .download-btn:hover {
-            background: var(--secondary-color);
-            color: var(--primary-color);
-            transform: scale(1.05);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Sections */
-        .sections {
-            padding: 3rem 2rem;
-        }
-
-        .section {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            margin-bottom: 2rem;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.6s ease;
-        }
-
-        .dark-mode .section {
-            background: #1f2937;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-            position: relative;
-        }
-
-        .dark-mode .section-title {
-            color: var(--secondary-color);
-        }
-
-        .section-title::after {
-            content: '';
-            width: 60px;
-            height: 4px;
-            background: var(--secondary-color);
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            border-radius: 4px;
-        }
-
-        .skills-list {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
-
-        .skill-item {
-            margin-bottom: 1rem;
-        }
-
-        .skill-name {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: #4b5563;
-        }
-
-        .dark-mode .skill-name {
-            color: #d1d5db;
-        }
-
-        .skill-bar {
-            width: 100%;
-            height: 8px;
-            background: #e5e7eb;
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .dark-mode .skill-bar {
-            background: #374151;
-        }
-
-        .skill-progress {
-            height: 100%;
-            background: var(--secondary-color);
-            width: 0;
-            transition: width 1s ease;
-        }
-
-        .education-timeline {
-            position: relative;
-            padding-left: 2rem;
-        }
-
-        .education-timeline::before {
-            content: '';
-            position: absolute;
-            left: 0.5rem;
-            top: 0;
-            height: 100%;
-            width: 3px;
-            background: var(--primary-color);
-            border-radius: 3px;
-        }
-
-        .dark-mode .education-timeline::before {
-            background: var(--secondary-color);
-        }
-
-        .education-item {
-            position: relative;
-            margin-bottom: 2rem;
-            padding: 1rem;
-            background: rgba(243, 244, 246, 0.7);
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .dark-mode .education-item {
-            background: rgba(31, 41, 55, 0.7);
-        }
-
-        .education-item:hover {
-            background: rgba(243, 244, 246, 1);
-            transform: translateX(5px);
-        }
-
-        .dark-mode .education-item:hover {
-            background: rgba(31, 41, 55, 1);
-        }
-
-        .education-item::before {
-            content: '';
-            position: absolute;
-            left: -1.5rem;
-            top: 50%;
-            width: 12px;
-            height: 12px;
-            background: var(--primary-color);
-            border-radius: 50%;
-            transform: translateY(-50%);
-        }
-
-        .dark-mode .education-item::before {
-            background: var(--secondary-color);
-        }
-
-        .education-details h3 {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.3rem;
-        }
-
-        .education-details p {
-            font-size: 1rem;
-            color: #6b7280;
-        }
-
-        .dark-mode .education-details p {
-            color: #9ca3af;
-        }
-
-        .projects-filter {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            background: var(--accent-color);
-            color: #ffffff;
-            padding: 0.5rem 1.2rem;
-            border-radius: 20px;
-            border: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .dark-mode .filter-btn {
-            background: #4b5563;
-        }
-
-        .filter-btn.active, .filter-btn:hover {
-            background: var(--secondary-color);
-            color: var(--primary-color);
-            transform: scale(1.05);
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: var(--card-bg);
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
-            transition: all 0.4s ease;
-        }
-
-        .dark-mode .project-card {
-            background: #1f2937;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .project-img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .project-card:hover .project-img {
-            transform: scale(1.05);
-        }
-
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .project-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--primary-color);
-            margin-bottom: 0.8rem;
-        }
-
-        .dark-mode .project-title {
-            color: var(--secondary-color);
-        }
-
-        .project-desc {
-            font-size: 1rem;
-            color: #6b7280;
-            margin-bottom: 1rem;
-        }
-
-        .dark-mode .project-desc {
-            color: #9ca3af;
-        }
-
-        .project-tags {
-            display: flex;
-            gap: 0.8rem;
-            flex-wrap: wrap;
-        }
-
-        .project-tag {
-            background: var(--primary-color);
-            color: #ffffff;
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .dark-mode .project-tag {
-            background: var(--secondary-color);
-            color: var(--primary-color);
-        }
-
-        .project-tag:hover {
-            background: var(--secondary-color);
-            color: var(--primary-color);
-        }
-
-        /* Contact Section */
-        .contact-form-container {
-            display: flex;
-            justify-content: center;
-            padding: 3rem 2rem;
-        }
-
-        .contact-form {
-            background: var(--card-bg);
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-            max-width: 600px;
-            width: 100%;
-        }
-
-        .dark-mode .contact-form {
-            background: #1f2937;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .contact-form input, .contact-form textarea {
-            width: 100%;
-            padding: 0.8rem;
-            margin-bottom: 1rem;
-            border: 2px solid var(--accent-color);
-            border-radius: 8px;
-            font-size: 1rem;
-            background: transparent;
-            color: var(--text-color);
-            transition: all 0.3s ease;
-        }
-
-        .dark-mode .contact-form input, .dark-mode .contact-form textarea {
-            border-color: #6b7280;
-            color: #e5e7eb;
-        }
-
-        .contact-form input:focus, .contact-form textarea:focus {
-            border-color: var(--secondary-color);
-            outline: none;
-            box-shadow: 0 0 8px rgba(245, 158, 11, 0.3);
-        }
-
-        .contact-form button {
-            background: var(--primary-color);
-            color: #ffffff;
-            padding: 0.8rem 1.5rem;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .dark-mode .contact-form button {
-            background: var(--secondary-color);
-            color: var(--primary-color);
-        }
-
-        .contact-form button:hover {
-            background: var(--secondary-color);
-            color: var(--primary-color);
-            transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Scroll to Top */
-        .scroll-to-top {
-            position: fixed;
-            bottom: 1rem;
-            right: 1rem;
-            background: var(--primary-color);
-            color: #ffffff;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            cursor: pointer;
-            opacity: 0;
-            transition: all 0.3s ease;
-            z-index: 1000;
-        }
-
-        .dark-mode .scroll-to-top {
-            background: var(--secondary-color);
-            color: var(--primary-color);
-        }
-
-        .scroll-to-top.visible {
-            opacity: 1;
-        }
-
-        .scroll-to-top:hover {
-            transform: scale(1.1);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--primary-color);
-            color: #ffffff;
-            padding: 3rem 2rem;
-            text-align: center;
-            border-top-left-radius: 20px;
-            border-top-right-radius: 20px;
-        }
-
-        .dark-mode footer {
-            background: #1f2937;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            color: #ffffff;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .footer-links a:hover {
-            color: var(--secondary-color);
-            transform: translateY(-3px);
-        }
-
-        .footer-social {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-            flex-wrap: wrap;
-        }
-
-        .footer-social a {
-            font-size: 1.5rem;
-            color: #ffffff;
-            transition: all 0.3s ease;
-        }
-
-        .footer-social a:hover {
-            color: var(--secondary-color);
-            transform: scale(1.2);
-        }
-
-        /* Media Queries */
-        @media (min-width: 768px) {
-            nav {
-                padding: 1.5rem 5rem;
-            }
-            .logo {
-                font-size: 2.3rem;
-            }
-            .nav-links {
-                gap: 2.5rem;
-            }
-            .nav-links a {
-                font-size: 1.1rem;
-            }
-            .nav-icons button {
-                font-size: 1.5rem;
-            }
-            .hero {
-                padding: 8rem 5rem;
-                flex-direction: row;
-                text-align: left;
-            }
-            .profile-container {
-                width: 300px;
-                height: 300px;
-            }
-            .hero-title {
-                font-size: 4rem;
-            }
-            .hero-subtitle, .typed-text {
-                font-size: 1.7rem;
-            }
-            .hero-text {
-                font-size: 1.2rem;
-            }
-            .social-links a {
-                font-size: 2rem;
-            }
-            .download-btn {
-                padding: 1.2rem 2.5rem;
-                font-size: 1.2rem;
-            }
-            .sections {
-                padding: 6rem 5rem;
-            }
-            .section {
-                padding: 4rem;
-                margin-bottom: 4rem;
-            }
-            .section-title {
-                font-size: 2.8rem;
-            }
-            .skills-list {
-                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-                gap: 2rem;
-            }
-            .skill-name {
-                font-size: 1.3rem;
-            }
-            .skill-bar {
-                height: 10px;
-            }
-            .education-timeline {
-                padding-left: 3rem;
-            }
-            .education-item {
-                padding: 1.5rem;
-                margin-bottom: 3rem;
-            }
-            .education-item::before {
-                left: -2.5rem;
-                width: 20px;
-                height: 20px;
-            }
-            .education-details h3 {
-                font-size: 1.6rem;
-            }
-            .education-details p {
-                font-size: 1.2rem;
-            }
-            .projects-grid {
-                grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-                gap: 3rem;
-            }
-            .project-img {
-                height: 240px;
-            }
-            .project-title {
-                font-size: 1.7rem;
-            }
-            .project-desc {
-                font-size: 1.2rem;
-            }
-            .project-tag {
-                font-size: 0.9rem;
-            }
-            .contact-form-container {
-                padding: 6rem 5rem;
-            }
-            .scroll-to-top {
-                width: 50px;
-                height: 50px;
-                font-size: 1.5rem;
-                bottom: 2rem;
-                right: 2rem;
-            }
-            footer {
-                padding: 5rem;
-            }
-            .footer-links {
-                gap: 3rem;
-            }
-            .footer-links a {
-                font-size: 1.2rem;
-            }
-            .footer-social {
-                gap: 2rem;
-            }
-            .footer-social a {
-                font-size: 2rem;
-            }
-        }
-
-        @media (max-width: 767px) {
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: var(--card-bg);
-                padding: 1.5rem;
-                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-            }
-            .dark-mode .nav-links {
-                background: #1f2937;
-            }
-            .nav-links.active {
-                display: flex;
-            }
-            .menu-toggle {
-                display: block;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hemant Kumar — GeoAI, LiDAR and 3D vision</title>
+<meta name="description" content="Hemant Kumar is a PhD researcher at the GeoAI4Cities Lab, IISER Bhopal, working on LiDAR point clouds, 3D scene understanding and geospatial AI, and founder of TwinEarth.ai.">
+<meta property="og:title" content="Hemant Kumar — GeoAI, LiDAR and 3D vision">
+<meta property="og:description" content="PhD researcher at IISER Bhopal and founder of TwinEarth.ai.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14212b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314212b'/%3E%3Ccircle cx='9' cy='22' r='2' fill='%232e8b87'/%3E%3Ccircle cx='16' cy='15' r='2' fill='%239bc53d'/%3E%3Ccircle cx='23' cy='9' r='2' fill='%23f2c14e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14212b;
+  --ink-2:#3b4a55;
+  --muted:#66757f;
+  --mist:#f2f5f4;
+  --paper:#ffffff;
+  --line:#d8e0de;
+  --teal:#1f7a76;
+  --teal-soft:#e1efed;
+  --lime:#9bc53d;
+  --sun:#f2c14e;
+  --radius:10px;
+  --wrap:1120px;
+  --font:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.6;color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--sun);color:var(--ink);padding:8px 14px;border-radius:6px;z-index:100}
+.skip:focus{left:8px}
+
+/* Header */
+header.site{position:sticky;top:0;z-index:50;background:rgba(20,33,43,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{color:#fff;text-decoration:none;font-weight:700;font-size:18px;white-space:nowrap}
+.brand:hover{color:var(--sun)}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+nav.main a{color:#cfd8dc;text-decoration:none;font-size:15px;font-weight:500;padding:8px 12px;border-radius:6px}
+nav.main a:hover,nav.main a[aria-current="true"]{color:#fff;background:rgba(255,255,255,.08)}
+.menu-btn{display:none;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;font:inherit;font-size:15px;padding:6px 12px;border-radius:6px;cursor:pointer}
+
+/* Hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;min-height:min(640px,88vh);padding-top:48px;padding-bottom:48px}
+.hero-text{position:relative;z-index:2}
+.who{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--lime);background:#24343f;flex:none}
+.avatar-fallback{display:grid;place-items:center;font-weight:700;color:var(--lime)}
+.who p{margin:0;font-size:15px;color:#b7c4ca;line-height:1.4}
+.who strong{color:#fff;font-weight:600;display:block;font-size:16px}
+.hero h1{font-size:clamp(40px,6.2vw,76px);line-height:1.02;letter-spacing:-.025em;font-weight:800;margin:0 0 22px}
+.hero .lede{font-size:clamp(17px,1.6vw,19px);color:#c9d3d8;max-width:34em;margin:0 0 30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:16px;font-weight:600;padding:12px 20px;border-radius:8px;text-decoration:none;cursor:pointer;border:2px solid transparent}
+.btn-primary{background:var(--sun);color:var(--ink)}
+.btn-primary:hover{background:#ffd56b;color:var(--ink)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}
+.btn-ghost:hover{border-color:#fff;color:#fff}
+.socials{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.socials a{color:#b7c4ca;text-decoration:none;border-bottom:1px solid rgba(183,196,202,.35);padding-bottom:1px}
+.socials a:hover{color:#fff;border-color:#fff}
+
+.scan{position:relative;aspect-ratio:1/1;max-height:600px;width:100%}
+.scan canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.scan canvas:active{cursor:grabbing}
+.scan figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:13px;color:#7f9099}
+.legend{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:8px;font-size:12px;color:#7f9099}
+.legend i{display:block;width:90px;height:6px;border-radius:3px;background:linear-gradient(90deg,#2b4c7e,#2e8b87,#9bc53d,#f2c14e)}
+
+/* Sections */
+section.block{padding:96px 0;border-bottom:1px solid var(--line)}
+section.block:last-of-type{border-bottom:0}
+.head{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px}
+.head h2{font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:0;font-weight:700;position:sticky;top:96px;align-self:start}
+.head h2 small{display:block;font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:8px;line-height:1.5}
+
+/* Focus areas */
+.side{align-self:start;position:sticky;top:96px}
+.side h2{position:static;margin-bottom:20px}
+.desk{width:100%;height:auto;max-width:260px;aspect-ratio:1/1;object-fit:cover;object-position:30% 30%;border-radius:var(--radius)}
+.product{margin:6px 0 18px;background:#fff;border-radius:8px;padding:10px}
+.product img{width:100%;height:auto}
+.product figcaption{color:var(--muted);font-size:13px;margin-top:6px}
+.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.area{padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
+.area:nth-child(odd){border-right:1px solid var(--line)}
+.area:nth-child(even){padding-left:24px}
+.area h3{margin:0 0 4px;font-size:18px;font-weight:600}
+.area p{margin:0;color:var(--muted);font-size:15.5px}
+
+/* Featured paper */
+.paper{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:var(--radius);padding:28px 30px;margin-bottom:36px}
+.paper .venue{display:inline-block;background:var(--teal-soft);color:var(--teal);font-weight:600;font-size:14px;padding:4px 10px;border-radius:5px;margin-bottom:14px}
+.paper h3{font-size:clamp(21px,2.3vw,26px);line-height:1.25;margin:0 0 12px;letter-spacing:-.01em}
+.paper p{margin:0 0 10px;color:var(--ink-2);max-width:62ch}
+.paper .authors{font-size:15px;color:var(--muted);margin:0}
+
+.work{list-style:none;margin:0;padding:0}
+.work li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:22px 0;border-top:1px solid var(--line)}
+.work li:last-child{border-bottom:1px solid var(--line)}
+.work h3{margin:0;font-size:19px;font-weight:600}
+.work p{grid-column:1/-1;margin:0;color:var(--ink-2);max-width:66ch}
+.work .tag{font-size:14px;color:var(--muted);white-space:nowrap;align-self:center}
+
+/* TwinEarth */
+.startup{background:var(--ink);color:#fff;border-radius:14px;padding:36px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}
+.startup h3{font-size:30px;margin:0 0 12px;letter-spacing:-.015em}
+.startup p{color:#c9d3d8;margin:0 0 14px;max-width:52ch}
+.startup a{color:var(--sun)}
+.milestones{list-style:none;margin:0;padding:0;border-left:2px solid #34505c}
+.milestones li{position:relative;padding:0 0 18px 20px}
+.milestones li:last-child{padding-bottom:0}
+.milestones li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--lime);border:2px solid var(--ink)}
+.milestones b{display:block;font-weight:600;color:#fff}
+.milestones span{color:#a9b7bd;font-size:15px}
+
+/* Achievements */
+.years{display:grid;gap:0}
+.year{display:grid;grid-template-columns:90px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
+.year:last-child{border-bottom:1px solid var(--line)}
+.year h3{margin:0;font-size:22px;font-weight:700;color:var(--teal);line-height:1.3}
+.year ul{margin:0;padding:0;list-style:none}
+.year li{padding:3px 0 3px 18px;position:relative;color:var(--ink-2)}
+.year li::before{content:"";position:absolute;left:0;top:13px;width:7px;height:7px;border-radius:2px;background:var(--lime)}
+.more-btn{margin-top:18px;background:none;border:1px solid var(--line);font:inherit;font-size:15px;font-weight:600;color:var(--ink);padding:9px 16px;border-radius:8px;cursor:pointer}
+.more-btn:hover{border-color:var(--ink)}
+.year.extra{display:none}
+.years.open .year.extra{display:grid}
+
+/* Gallery */
+.shot{grid-column:1/-1;margin:10px 0 0;background:#000;border-radius:8px;padding:12px;max-width:560px}
+.shot img{width:100%;height:auto}
+.gallery{columns:3 220px;column-gap:18px}
+.gallery figure{break-inside:avoid;margin:0 0 18px}
+.g-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px;overflow:hidden}
+.g-open img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.g-open:hover img{border-color:var(--ink)}
+.gallery figcaption{font-size:14px;color:var(--muted);margin-top:6px;line-height:1.45}
+.lightbox{border:0;padding:16px;border-radius:12px;max-width:min(92vw,1000px);max-height:92vh;background:var(--paper)}
+.lightbox::backdrop{background:rgba(10,18,24,.85)}
+.lightbox img{max-width:100%;max-height:75vh;margin:0 auto;height:auto;width:auto}
+.lightbox p{margin:10px 0 12px;color:var(--ink-2)}
+.lb-close{font:inherit;font-weight:600;background:var(--ink);color:#fff;border:0;padding:8px 16px;border-radius:7px;cursor:pointer}
+
+/* Education */
+.edu{list-style:none;margin:0;padding:0}
+.edu li{padding:18px 0;border-top:1px solid var(--line)}
+.edu li:last-child{border-bottom:1px solid var(--line)}
+.edu h3{margin:0;font-size:19px;font-weight:600}
+.edu p{margin:2px 0 0;color:var(--muted)}
+
+/* Contact */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:start}
+.contact .direct p{margin:0 0 14px;color:var(--ink-2)}
+.contact .direct a.mail{font-size:20px;font-weight:600;word-break:break-all}
+form.msg{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:grid;gap:14px}
+form.msg label{font-size:15px;font-weight:600;display:grid;gap:6px}
+form.msg input,form.msg textarea{font:inherit;font-weight:400;font-size:16px;padding:11px 13px;border:1px solid #c3cecb;border-radius:7px;background:#fbfcfc;color:var(--ink);width:100%}
+form.msg input:focus,form.msg textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+form.msg .btn{justify-self:start;background:var(--ink);color:#fff}
+form.msg .btn:hover{background:var(--teal);color:#fff}
+form.msg .note{font-size:14px;color:var(--muted);margin:0}
+
+footer{background:var(--ink);color:#a9b7bd;font-size:15px;padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:#fff}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:36px}
+  .scan{max-width:520px;margin:0 auto;order:2}
+  .head{grid-template-columns:1fr;gap:24px}
+  .head h2,.side{position:static}
+  .desk{max-width:220px}
+  .startup,.contact{grid-template-columns:1fr}
+  section.block{padding:64px 0}
+}
+@media (max-width:760px){
+  .menu-btn{display:block}
+  nav.main{position:absolute;top:64px;left:0;right:0;background:var(--ink);display:none;border-top:1px solid rgba(255,255,255,.1)}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;padding:8px 16px 16px}
+  nav.main a{display:block;padding:12px}
+  .areas{grid-template-columns:1fr}
+  .area,.area:nth-child(even){padding:18px 0;border-right:0}
+  .work li{grid-template-columns:1fr}
+  .work .tag{align-self:start}
+  .year{grid-template-columns:1fr;gap:6px}
+  .startup{padding:26px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{header.site,.scan,form.msg,.more-btn{display:none}.hero{background:none;color:#000}.year.extra{display:grid}}
+</style>
 </head>
 <body>
-    <div class="scroll-progress"></div>
-    <nav>
-        <div class="logo">Hemant Kumar</div>
-        <div class="nav-icons">
-            <div class="nav-links">
-                <a href="#bio">Bio</a>
-                <a href="#skills">Skills</a>
-                <a href="#education">Education</a>
-                <a href="#projects">Projects</a>
-                <a href="#Achievements">Achievements</a>
-                <a href="#contact">Contact</a>
-            </div>
-            <button id="search-btn"><i class="fas fa-search"></i></button>
-            <button id="theme-toggle"><i class="fas fa-moon"></i></button>
-            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
-        </div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top">Hemant Kumar</a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#twinearth">TwinEarth.ai</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-    <section class="hero" id="bio">
-        <canvas id="three-canvas"></canvas>
-        <div class="profile-container">
-            <img src="profile.jpeg" alt="Profile" class="profile-img">
-        </div>
-        <div class="hero-content">
-            <h1 class="hero-title">Hemant Kumar</h1>
-            <h2 class="hero-subtitle">Artificial Mathematician and 3ird Dimension Explorer | <span class="typed-text"></span></h2>
-            <p class="hero-text">
-                Innovating at the intersection of Mathematics and AI, delivering impactful solutions in 3D Represntation (Point clouds).
-            </p>
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/hemant-pramanick-139432223" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://github.com/HemantPramanick" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://scholar.google.com/citations?user=nileshmishra" target="_blank"><i class="fas fa-graduation-cap"></i></a>
-                <a href="https://twitter.com/nileshmishra" target="_blank"><i class="fab fa-twitter"></i></a>
-                <a href="hemant23@iiserb.ac.in"><i class="fas fa-envelope"></i></a>
-            </div>
-            <a href="cv.pdf" download="Nilesh_Mishra_CV.pdf" class="download-btn"><i class="fas fa-download"></i> Download CV</a>
-        </div>
-    </section>
-
-    <div class="sections">
-        <div class="section" id="skills">
-            <h2 class="section-title">Skills & Expertise</h2>
-            <div class="skills-list">
-                <div class="skill-item">
-                    <div class="skill-name">Artificial Intelligence</div>
-                    <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-name">Machine Learning</div>
-                    <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-name">Natural Language Processing</div>
-                    <div class="skill-bar"><div class="skill-progress" data-width="80%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-name">Computer Vision</div>
-                    <div class="skill-bar"><div class="skill-progress" data-width="75%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-name">Reinforcement Learning</div>
-                    <div class="skill-bar"><div class="skill-progress" data-width="70%"></div></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="section" id="education">
-            <h2 class="section-title">Education</h2>
-            <div class="education-timeline">
-                <div class="education-item">
-                    <div class="education-details">
-                        <h3>PhD in Data Science and Engineering</h3>
-                        <p>IISER Bhopal</p>
-                    </div>
-                </div>
-                <div class="education-item">
-                    <div class="education-details">
-                        <h3>MSC (Master in Applied Mathematics)</h3>
-                        <p>IIEST Shibpur</p>
-                    </div>
-                </div>
-                <div class="education-item">
-                    <div class="education-details">
-                        <h3>BSC (Bachelor in Physical Science)</h3>
-                        <p>HNB Garhwal Central University</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="section" id="projects">
-            <h2 class="section-title">Selected Projects</h2>
-            <div class="projects-filter">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="nlp">NLP</button>
-                <button class="filter-btn" data-filter="cv">Computer Vision</button>
-                <button class="filter-btn" data-filter="rl">Reinforcement Learning</button>
-            </div>
-            <div class="projects-grid" id="projects-grid"></div>
-        </div>
-
-        <div class="contact-form-container" id="contact">
-            <div class="contact-form">
-                <h2 class="section-title">Get in Touch</h2>
-                <form id="contact-form">
-                    <input type="text" name="name" placeholder="Your Name" required>
-                    <input type="email" name="email" placeholder="Your Email" required>
-                    <textarea rows="4" name="message" placeholder="Your Message" required></textarea>
-                    <button type="submit"><i class="fas fa-paper-plane"></i> Send Message</button>
-                </form>
-            </div>
-        </div>
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="who">
+        <img class="avatar" src="hemant-avatar.jpg" alt="Hemant Kumar" width="64" height="64" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='profile.jpeg'}else{this.outerHTML='<div class=&quot;avatar avatar-fallback&quot; aria-hidden=&quot;true&quot;>HK</div>'}">
+        <p><strong>Hemant Kumar</strong>PhD researcher, IISER Bhopal<br>Founder, TwinEarth.ai</p>
+      </div>
+      <h1>Teaching machines to read the 3D world.</h1>
+      <p class="lede">I work on LiDAR point clouds, 3D scene understanding and geospatial AI at the GeoAI4Cities Lab, Department of Data Science and Engineering, IISER Bhopal. Through TwinEarth.ai, I turn that research into accurate 3D models of Indian cities.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:hemant23@iiserb.ac.in">Email me</a>
+        <a class="btn btn-ghost" id="cv-btn" href="cv.pdf" download="Hemant_Kumar_CV.pdf" hidden>Download CV</a>
+        <a class="btn btn-ghost" href="#research">See my research</a>
+      </div>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/hemant-kumar-139432223/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/hemanttwinearthai" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://geoai4cities.com/" target="_blank" rel="noopener">GeoAI4Cities Lab</a>
+      </div>
     </div>
+    <figure class="scan" aria-label="Animated point cloud of a city block, coloured by height">
+      <canvas id="cloud"></canvas>
+      <div class="legend" aria-hidden="true">ground <i></i> roof</div>
+      <figcaption>Simulated LiDAR scan of a city block. Drag to rotate.</figcaption>
+    </figure>
+  </div>
+</section>
 
-    <footer>
-        <div class="footer-links">
-            <a href="#bio">Bio</a>
-            <a href="#skills">Skills</a>
-            <a href="#education">Education</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </div>
-        <div class="footer-social">
-            <a href="https://www.linkedin.com/in/hemant-pramanick-139432223/" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/nileshmishra" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://scholar.google.com/citations?user=nileshmishra" target="_blank"><i class="fas fa-graduation-cap"></i></a>
-            <a href="https://twitter.com/nileshmishra" target="_blank"><i class="fab fa-twitter"></i></a>
-            <a href="mailto:nilesh@example.com"><i class="fas fa-envelope"></i></a>
-        </div>
-        <p>© 2025 Hemant Kumar. All rights reserved.</p>
-    </footer>
-
-    <div class="scroll-to-top"><i class="fas fa-arrow-up"></i></div>
-
-    <div class="search-modal" id="search-modal">
-        <div class="search-modal-content">
-            <span class="search-modal-close">×</span>
-            <input type="text" class="search-input" id="search-input" placeholder="Search Skills or Projects...">
-            <div class="search-results" id="search-results"></div>
-        </div>
+<section class="block" id="focus">
+  <div class="wrap head">
+    <div class="side">
+      <h2>What I work on</h2>
+      <img class="desk" src="hemant-desk.jpg" alt="Hemant Kumar at his workstation in the GeoAI4Cities Lab" width="597" height="597" loading="lazy" onerror="this.remove()">
     </div>
+    <div class="areas">
+      <div class="area"><h3>3D vision and point clouds</h3><p>Semantic and panoptic segmentation of LiDAR scans, 3D reconstruction.</p></div>
+      <div class="area"><h3>Geospatial AI</h3><p>Urban digital twins, localisation, GIS and remote sensing.</p></div>
+      <div class="area"><h3>Generative models</h3><p>Diffusion-based editing to create rare, safety-critical scenes.</p></div>
+      <div class="area"><h3>Autonomous driving</h3><p>Scene understanding and edge-case testing for perception systems.</p></div>
+      <div class="area"><h3>Urban climate</h3><p>Estimating urban heat from AI, geospatial and sensor data.</p></div>
+      <div class="area"><h3>Mathematics</h3><p>Applied mathematics, optimisation and operations research.</p></div>
+    </div>
+  </div>
+</section>
 
-    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
-    <script>
-        // Project Data
-        const projects = [
-            {
-                title: "Neural Language Processing Framework",
-                description: "A scalable framework for advanced NLP solutions.",
-                category: "nlp",
-                image: "/api/placeholder/380/260",
-                tags: ["Python", "NLP", "Transformer"]
-            },
-            {
-                title: "Computer Vision Toolkit",
-                description: "Toolkit for cutting-edge visual recognition.",
-                category: "cv",
-                image: "/api/placeholder/380/260",
-                tags: ["PyTorch", "Computer Vision", "C++"]
-            },
-            {
-                title: "Autonomous Systems Library",
-                description: "Library for adaptive systems with RL.",
-                category: "rl",
-                image: "/api/placeholder/380/260",
-                tags: ["Reinforcement Learning", "TensorFlow", "Robotics"]
-            }
-        ];
+<section class="block" id="research">
+  <div class="wrap head">
+    <h2>Research<small>Papers, datasets and projects from the GeoAI4Cities Lab.</small></h2>
+    <div>
+      <article class="paper">
+        <span class="venue">ACM SIGSPATIAL 2026 · Full paper</span>
+        <h3>Translating Diffusion-Based Image Editing to LiDAR Point Clouds for Critical Edge Case Generation in Autonomous Driving Systems</h3>
+        <p>A practical framework for generating the rare scenes that autonomous vehicles must handle safely. It carries diffusion-based image editing over to LiDAR through range-view representations and semantic-mask-guided edits.</p>
+        <p class="authors">With Suchetan G U and Dr. Vaibhav Kumar. Accepted in the Applications Track (CORE-A, 31.5% acceptance rate).</p>
+      </article>
+      <ul class="work">
+        <li><h3>Multi-source 3D geospatial datasets</h3><span class="tag">Dataset</span>
+          <p>Building multi-source 3D datasets for reconstruction and scene understanding of Indian environments, from dense markets in Bhopal to planned Chandigarh.</p></li>
+        <li><h3>High-fidelity 3D meshes from laser scans</h3><span class="tag">TwinEarth.ai</span>
+          <p>Realistic 3D meshes built from terrestrial laser scanner (TLS) point clouds processed in FARO software. Current work focuses on filling missing regions and gaps for large-scale scene reconstruction.</p>
+          <figure class="shot"><img src="truck-mesh.jpg" alt="3D mesh of a fuel tanker truck reconstructed from a laser-scanned point cloud" width="743" height="353" loading="lazy" onerror="this.parentNode.remove()"></figure></li>
+        <li><h3>IGARSS 2025 paper</h3><span class="tag">Brisbane, 2025</span>
+          <p>Presented at the IEEE International Geoscience and Remote Sensing Symposium in Brisbane, Australia.</p></li>
+        <li><h3>AI-enabled smart solar energy management</h3><span class="tag">8-month project</span>
+          <p>AI-based forecasting, optimisation and allocation of solar energy across generation, storage and the grid, with TwinEarth.ai, IISER Bhopal and GeoAI4Cities.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-        // Skills Data
-        const skills = [
-            "Artificial Intelligence",
-            "Machine Learning",
-            "Natural Language Processing",
-            "Computer Vision",
-            "Reinforcement Learning"
-        ];
+<section class="block" id="twinearth">
+  <div class="wrap head">
+    <h2>TwinEarth.ai<small>Founder and Director</small></h2>
+    <div class="startup">
+      <div>
+        <h3>A living 3D map of India</h3>
+        <p>TwinEarth.ai (TwinEarthAI Private Limited) is building a geospatial intelligence layer that turns real-world data into accurate 3D models, dependable localisation and semantic understanding for machines and decision-makers.</p>
+        <p>We are now extending it with sensors and environmental data to estimate urban heat and support climate-resilient planning.</p>
+        <figure class="product"><img src="twinearth-scan.jpg" alt="Coloured 3D point-cloud reconstruction of the IISER Bhopal entrance gate" width="360" height="96" loading="lazy" onerror="this.parentNode.remove()"><figcaption>3D reconstruction of the IISER Bhopal gate, made with TwinEarth.ai</figcaption></figure>
+        <p>Working with us? Write to <a href="mailto:director@twinearthai.com">director@twinearthai.com</a>.</p>
+      </div>
+      <ul class="milestones">
+        <li><b>Jan 2026 · Company incorporated</b><span>TwinEarth.AI Private Limited, incubated at IICE, IISER Bhopal</span></li>
+        <li><b>Jun 2026 · Startup India recognition</b><span>Recognised by DPIIT as a startup in the AI sector</span></li>
+        <li><b>2026 · SIG-3 grant</b><span>For an AI-based system for urban heat estimation and planning</span></li>
+        <li><b>2026 · ₹5 lakh funding</b><span>Genesis EIR 3.0, AIC RNTU Foundation with MeitY Startup Hub</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-        // 3D Background with Three.js
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('three-canvas'), alpha: true });
-        renderer.setSize(window.innerWidth, window.innerHeight);
+<section class="block" id="achievements">
+  <div class="wrap head">
+    <h2>Achievements<small>Grants, awards and milestones.</small></h2>
+    <div>
+      <div class="years" id="years">
+        <div class="year"><h3>2026</h3><ul>
+          <li>Paper accepted as a full paper at ACM SIGSPATIAL 2026, with a $500 travel grant to Riverside, California</li>
+          <li>₹5 lakh funding for TwinEarth.ai under Genesis EIR 3.0</li>
+          <li>TwinEarth.ai recognised as a startup by DPIIT (Startup India)</li>
+          <li>Student Innovation Grant–3 (SIG-3), IICE, IISER Bhopal</li>
+          <li>2nd prize, Student Spotlights Competition, Engineers' Day, IISER Bhopal</li>
+          <li>Selected for the Graduate Forum at IndoML 2026, with travel support</li>
+          <li>€500 travel grant for GeoAI 2026, Ghent, Belgium</li>
+          <li>Gold medal in volleyball, Inter IISER Sports Meet</li>
+        </ul></div>
+        <div class="year"><h3>2025</h3><ul>
+          <li>Presented a paper at IGARSS 2025, Brisbane, with a $1,500 travel grant</li>
+          <li>Sports Council award for a key role in IISER Bhopal's overall championship at IISM 2025, NISER Odisha (sixth title in a row)</li>
+        </ul></div>
+        <div class="year"><h3>2024</h3><ul>
+          <li>Travel grant for IndoML 2024</li>
+        </ul></div>
+        <div class="year extra"><h3>2023</h3><ul>
+          <li>Joined the PhD programme in Data Science and Engineering, IISER Bhopal</li>
+          <li>Selected for a PhD in Operations Research at NIT Jalandhar</li>
+          <li>Qualified GATE in Mathematics</li>
+          <li>Bronze medal in volleyball, Inter IISER Sports Meet</li>
+        </ul></div>
+        <div class="year extra"><h3>2018–19</h3><ul>
+          <li>Cleared IIT-JAM (twice), BHU and South Asian University entrance exams for a Master's in Mathematics</li>
+        </ul></div>
+        <div class="year extra"><h3>2017</h3><ul>
+          <li>Gold medal, Youth State Volleyball, Volleyball Federation of India</li>
+          <li>Played in the Senior State championship, Volleyball Federation of India</li>
+        </ul></div>
+      </div>
+      <button class="more-btn" id="more-btn" aria-expanded="false" aria-controls="years">Show earlier years</button>
+    </div>
+  </div>
+</section>
 
-        const geometry = new THREE.SphereGeometry(0.1, 32, 32);
-        const material = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
-        const particles = [];
+<section class="block" id="gallery">
+  <div class="wrap head">
+    <h2>Gallery<small>Grants, awards and moments. Select a photo to enlarge it.</small></h2>
+    <div class="gallery">
+        <figure><button class="g-open" type="button" aria-label="Enlarge: Genesis EIR 3.0 funding for TwinEarth.ai, announced by AIC-RNTU"><img src="genesis-eir.jpg" alt="Genesis EIR 3.0 funding for TwinEarth.ai, announced by AIC-RNTU" width="720" height="713" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Genesis EIR 3.0 funding for TwinEarth.ai, announced by AIC-RNTU</figcaption></figure>
+        <figure><button class="g-open" type="button" aria-label="Enlarge: Receiving the SIG-3 grant at IISER Bhopal"><img src="sig3-award.jpg" alt="Receiving the SIG-3 grant at IISER Bhopal" width="787" height="439" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Receiving the SIG-3 grant at IISER Bhopal</figcaption></figure>
+        <figure><button class="g-open" type="button" aria-label="Enlarge: DPIIT Startup India certificate of recognition for TwinEarth.AI Private Limited"><img src="dpiit-recognition.jpg" alt="DPIIT Startup India certificate of recognition for TwinEarth.AI Private Limited" width="768" height="544" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>DPIIT Startup India certificate of recognition for TwinEarth.AI Private Limited</figcaption></figure>
+        <figure><button class="g-open" type="button" aria-label="Enlarge: 2nd prize, Student Spotlights, Engineers' Day 2026, IISER Bhopal"><img src="engineers-day-certificate.jpg" alt="2nd prize, Student Spotlights, Engineers' Day 2026, IISER Bhopal" width="896" height="529" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>2nd prize, Student Spotlights, Engineers' Day 2026, IISER Bhopal</figcaption></figure>
+        <figure><button class="g-open" type="button" aria-label="Enlarge: At the TwinEarth.ai office, IISER Bhopal"><img src="twinearth-office.jpg" alt="At the TwinEarth.ai office, IISER Bhopal" width="750" height="395" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>At the TwinEarth.ai office, IISER Bhopal</figcaption></figure>
+        <figure><button class="g-open" type="button" aria-label="Enlarge: Overall champions trophy, IISM 2025"><img src="iism-trophy.jpg" alt="Overall champions trophy, IISM 2025" width="480" height="512" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Overall champions trophy, IISM 2025</figcaption></figure>
+        <figure><button class="g-open" type="button" aria-label="Enlarge: IISM 2025 medal, NISER Odisha"><img src="iism-medal.jpg" alt="IISM 2025 medal, NISER Odisha" width="288" height="382" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>IISM 2025 medal, NISER Odisha</figcaption></figure>
+    </div>
+  </div>
+</section>
 
-        for (let i = 0; i < 200; i++) {
-            const particle = new THREE.Mesh(geometry, material);
-            particle.position.set(
-                (Math.random() - 0.5) * 50,
-                (Math.random() - 0.5) * 50,
-                (Math.random() - 0.5) * 50
-            );
-            scene.add(particle);
-            particles.push(particle);
-        }
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
+  <img src="" alt="">
+  <p></p>
+  <button type="button" class="lb-close">Close</button>
+</dialog>
 
-        camera.position.z = 30;
+<section class="block" id="education">
+  <div class="wrap head">
+    <h2>Education</h2>
+    <ul class="edu">
+      <li><h3>PhD, Data Science and Engineering</h3><p>IISER Bhopal, 2023 to present. Advisor: Dr. Vaibhav Kumar</p></li>
+      <li><h3>MSc, Applied Mathematics</h3><p>IIEST Shibpur</p></li>
+      <li><h3>BSc, Physical Science</h3><p>HNB Garhwal University</p></li>
+    </ul>
+  </div>
+</section>
 
-        function animate() {
-            requestAnimationFrame(animate);
-            particles.forEach(p => {
-                p.rotation.x += 0.01;
-                p.rotation.y += 0.01;
-                p.position.z += Math.sin(Date.now() * 0.001 + p.position.x) * 0.02;
-                if (p.position.z > 30) p.position.z = -30;
-            });
-            renderer.render(scene, camera);
-        }
-        animate();
+<section class="block" id="contact">
+  <div class="wrap head">
+    <h2>Contact</h2>
+    <div class="contact">
+      <div class="direct">
+        <p>For research collaborations, talks or joining the lab:</p>
+        <p><a class="mail" href="mailto:hemant23@iiserb.ac.in">hemant23@iiserb.ac.in</a></p>
+        <p>For TwinEarth.ai: <a href="mailto:director@twinearthai.com">director@twinearthai.com</a></p>
+      </div>
+      <form class="msg" id="msg-form">
+        <label>Your name<input type="text" name="name" required autocomplete="name"></label>
+        <label>Your email<input type="email" name="email" required autocomplete="email"></label>
+        <label>Message<textarea name="message" rows="5" required></textarea></label>
+        <button class="btn" type="submit">Open in my email app</button>
+        <p class="note">This opens your email app with the message filled in, ready to send.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
 
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        });
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Hemant Kumar</span>
+    <span>GeoAI4Cities Lab, IISER Bhopal · <a href="https://geoai4cities.com/" target="_blank" rel="noopener">geoai4cities.com</a></span>
+  </div>
+</footer>
 
-        // Typing Effect
-        const typedText = document.querySelector('.typed-text');
-        const words = ['IISER Bhopal', 'AI Innovator', 'Tech Visionary'];
-        let wordIndex = 0;
-        let charIndex = 0;
-        let currentWord = '';
-        let isDeleting = false;
+<script>
+(function(){
+  "use strict";
+  var yr=document.getElementById("yr"); if(yr) yr.textContent=new Date().getFullYear();
 
-        function type() {
-            if (wordIndex >= words.length) wordIndex = 0;
-            currentWord = words[wordIndex];
+  // Mobile menu
+  var btn=document.querySelector(".menu-btn"), nav=document.getElementById("nav");
+  if(btn&&nav){
+    btn.addEventListener("click",function(){var o=nav.classList.toggle("open");btn.setAttribute("aria-expanded",o)});
+    nav.addEventListener("click",function(e){if(e.target.tagName==="A"){nav.classList.remove("open");btn.setAttribute("aria-expanded","false")}});
+  }
 
-            if (isDeleting) {
-                typedText.textContent = currentWord.substring(0, charIndex--);
-                if (charIndex < 0) {
-                    isDeleting = false;
-                    wordIndex++;
-                    setTimeout(type, 500);
-                } else {
-                    setTimeout(type, 100);
-                }
-            } else {
-                typedText.textContent = currentWord.substring(0, charIndex++);
-                if (charIndex > currentWord.length) {
-                    isDeleting = true;
-                    setTimeout(type, 1500);
-                } else {
-                    setTimeout(type, 100);
-                }
-            }
-        }
-        type();
+  // Show CV button only if cv.pdf exists
+  var cv=document.getElementById("cv-btn");
+  if(cv&&window.fetch&&location.protocol.indexOf("http")===0){
+    fetch("cv.pdf",{method:"HEAD"}).then(function(r){if(r.ok)cv.hidden=false}).catch(function(){});
+  }
 
-        // Theme Toggle with Local Storage
-        const themeToggle = document.getElementById('theme-toggle');
-        if (localStorage.getItem('dark-mode') === 'true') {
-            document.body.classList.add('dark-mode');
-            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-        }
-        themeToggle.addEventListener('click', () => {
-            document.body.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-            themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
-            localStorage.setItem('dark-mode', isDark);
-        });
+  // Earlier years toggle
+  var more=document.getElementById("more-btn"), years=document.getElementById("years");
+  if(more&&years){more.addEventListener("click",function(){var o=years.classList.toggle("open");more.setAttribute("aria-expanded",o);more.textContent=o?"Show fewer years":"Show earlier years"})}
 
-        // Mobile Menu Toggle
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.nav-links');
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
+  // Contact form -> mailto
+  var form=document.getElementById("msg-form");
+  if(form){form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=new FormData(form);
+    var subject=encodeURIComponent("Message from "+d.get("name"));
+    var body=encodeURIComponent(d.get("message")+"\n\n"+d.get("name")+" ("+d.get("email")+")");
+    window.location.href="mailto:hemant23@iiserb.ac.in?subject="+subject+"&body="+body;
+  })}
 
-        // Scroll Animations
-        const sections = document.querySelectorAll('.section');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    if (entry.target.id === 'skills') {
-                        document.querySelectorAll('.skill-progress').forEach(bar => {
-                            bar.style.width = bar.dataset.width;
-                        });
-                    }
-                }
-            });
-        }, { threshold: 0.1 });
+  // Gallery lightbox
+  var lb=document.getElementById("lightbox");
+  if(lb&&typeof lb.showModal==="function"){
+    var lbImg=lb.querySelector("img"),lbCap=lb.querySelector("p");
+    document.querySelectorAll(".g-open").forEach(function(b){b.addEventListener("click",function(){var im=b.querySelector("img");lbImg.src=im.src;lbImg.alt=im.alt;lbCap.textContent=im.alt;lb.showModal()})});
+    lb.querySelector(".lb-close").addEventListener("click",function(){lb.close()});
+    lb.addEventListener("click",function(e){if(e.target===lb)lb.close()});
+  } else {document.querySelectorAll(".g-open").forEach(function(b){b.addEventListener("click",function(){window.open(b.querySelector("img").src,"_blank")})})}
 
-        sections.forEach(section => observer.observe(section));
+  // Active nav link
+  if("IntersectionObserver" in window){
+    var links={};document.querySelectorAll("nav.main a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){var a=links[en.target.id];if(!a)return;if(en.isIntersecting){Object.keys(links).forEach(function(k){links[k].removeAttribute("aria-current")});a.setAttribute("aria-current","true")}})},{rootMargin:"-45% 0px -50% 0px"});
+    Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+  }
 
-        // Scroll Progress
-        window.addEventListener('scroll', () => {
-            const scrollTop = window.scrollY;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrollPercent = (scrollTop / docHeight) * 100;
-            document.querySelector('.scroll-progress').style.width = scrollPercent + '%';
+  // Point cloud
+  var canvas=document.getElementById("cloud");
+  if(!canvas||!canvas.getContext)return;
+  var ctx=canvas.getContext("2d");
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-            const scrollToTop = document.querySelector('.scroll-to-top');
-            scrollToTop.classList.toggle('visible', scrollTop > 200);
-        });
+  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+  var P=[];// x,y(height),z
+  var S=10;
+  // ground with roads
+  for(var i=0;i<2600;i++){var x=(rnd()*2-1)*S,z=(rnd()*2-1)*S;P.push([x,rnd()*0.05,z])}
+  // buildings on a grid, leaving roads
+  var blocks=[];
+  for(var gx=-3;gx<=2;gx++)for(var gz=-3;gz<=2;gz++){
+    if(rnd()<0.18)continue;
+    var bx=gx*3.2+0.6,bz=gz*3.2+0.6,w=1.2+rnd()*1.3,d=1.2+rnd()*1.3,h=0.8+Math.pow(rnd(),1.6)*6;
+    blocks.push([bx,bz,w,d,h]);
+  }
+  blocks.forEach(function(b){
+    var bx=b[0],bz=b[1],w=b[2],d=b[3],h=b[4],n=Math.round(60+w*d*22),k;
+    for(k=0;k<n;k++)P.push([bx+rnd()*w,h,bz+rnd()*d]);
+    var wn=Math.round(h*(w+d)*9);
+    for(k=0;k<wn;k++){var t=rnd()*2*(w+d),y=rnd()*h,x,z;
+      if(t<w){x=bx+t;z=bz}else if(t<w+d){x=bx+w;z=bz+t-w}else if(t<2*w+d){x=bx+t-w-d;z=bz+d}else{x=bx;z=bz+t-2*w-d}
+      P.push([x,y,z])}
+  });
+  // trees
+  for(var tr=0;tr<26;tr++){var tx=(rnd()*2-1)*S*.95,tz=(rnd()*2-1)*S*.95,r=.35+rnd()*.3,ty=.6+rnd()*.5;
+    for(var q=0;q<45;q++){var u=rnd()*2-1,th=rnd()*6.283,s=Math.sqrt(1-u*u);P.push([tx+r*s*Math.cos(th),ty+r*u,tz+r*s*Math.sin(th)])}}
+  var maxH=0;P.forEach(function(p){if(p[1]>maxH)maxH=p[1]});
+  var stops=[[43,76,126],[46,139,135],[155,197,61],[242,193,78]];
+  function col(t){t=Math.max(0,Math.min(1,t))*(stops.length-1);var i=Math.min(stops.length-2,Math.floor(t)),f=t-i,a=stops[i],b=stops[i+1];
+    return "rgb("+Math.round(a[0]+(b[0]-a[0])*f)+","+Math.round(a[1]+(b[1]-a[1])*f)+","+Math.round(a[2]+(b[2]-a[2])*f)+")"}
+  var C=P.map(function(p){return col(Math.pow(p[1]/maxH,.7))});
+  var R=P.map(function(p){return Math.sqrt(p[0]*p[0]+p[2]*p[2])});
+  // bucket by colour for fast drawing
+  var buckets={};C.forEach(function(c,i){(buckets[c]=buckets[c]||[]).push(i)});
+  var keys=Object.keys(buckets);
 
-        // Dynamic Projects Loading
-        const projectsGrid = document.getElementById('projects-grid');
-        function loadProjects(filter = 'all') {
-            projectsGrid.innerHTML = '';
-            projects.forEach(project => {
-                if (filter === 'all' || project.category === filter) {
-                    const card = document.createElement('div');
-                    card.classList.add('project-card');
-                    card.dataset.category = project.category;
-                    card.innerHTML = `
-                        <img src="${project.image}" alt="${project.title}" class="project-img">
-                        <div class="project-content">
-                            <h3 class="project-title">${project.title}</h3>
-                            <p class="project-desc">${project.description}</p>
-                            <div class="project-tags">
-                                ${project.tags.map(tag => `<span class="project-tag">${tag}</span>`).join('')}
-                            </div>
-                        </div>
-                    `;
-                    projectsGrid.appendChild(card);
-                }
-            });
-        }
-        loadProjects();
+  var W=0,H=0,dpr=1;
+  function size(){dpr=Math.min(window.devicePixelRatio||1,2);var r=canvas.getBoundingClientRect();W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();window.addEventListener("resize",function(){size();if(reduce||paused)draw()});
 
-        // Project Filter
-        const filterButtons = document.querySelectorAll('.filter-btn');
-        filterButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                filterButtons.forEach(btn => btn.classList.remove('active'));
-                button.classList.add('active');
-                const filter = button.dataset.filter;
-                loadProjects(filter);
-            });
-        });
+  var yaw=0.7,pitch=0.62,start=performance.now(),dragging=false,lx=0,ly=0,paused=false,lastInteract=0;
+  var scanMax=S*1.45,scanDur=reduce?0:2600;
 
-        // Search Functionality (Fixed)
-        const searchBtn = document.getElementById('search-btn');
-        const searchModal = document.getElementById('search-modal');
-        const searchClose = document.querySelector('.search-modal-close');
-        const searchInput = document.getElementById('search-input');
-        const searchResults = document.getElementById('search-results');
+  function draw(now){
+    now=now||performance.now();
+    ctx.clearRect(0,0,W,H);
+    var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+    var scale=Math.min(W,H)/(S*2.3),cam=28,ox=W/2,oy=H*0.56;
+    var reach=scanDur?Math.min(1,(now-start)/scanDur)*scanMax:scanMax;
+    var ps=Math.max(1.1,Math.min(W,H)/360);
+    for(var k=0;k<keys.length;k++){
+      ctx.fillStyle=keys[k];var arr=buckets[keys[k]];
+      for(var j=0;j<arr.length;j++){var i=arr[j];if(R[i]>reach)continue;var p=P[i];
+        var x=p[0]*cy-p[2]*sy,z=p[0]*sy+p[2]*cy,y=p[1]-1.5;
+        var y2=y*cp-z*sp,z2=y*sp+z*cp;var f=cam/(cam+z2);
+        ctx.fillRect(ox+x*f*scale,oy-y2*f*scale,ps,ps)}
+    }
+    // scan ring during reveal
+    if(reach<scanMax){ctx.strokeStyle="rgba(242,193,78,.55)";ctx.lineWidth=1.5;ctx.beginPath();
+      for(var a=0;a<=64;a++){var t=a/64*6.283,x0=Math.cos(t)*reach,z0=Math.sin(t)*reach;var x=x0*cy-z0*sy,z=x0*sy+z0*cy,y=-1.5;var y2=y*cp-z*sp,z2=y*sp+z*cp,f=cam/(cam+z2);
+        var X=ox+x*f*scale,Y=oy-y2*f*scale;a?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke()}
+  }
+  var visible=true;
+  if("IntersectionObserver" in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(canvas)}
+  function loop(now){
+    if(visible&&!document.hidden){
+      if(!dragging&&!reduce&&now-lastInteract>2500)yaw+=0.0022;
+      draw(now);
+    }
+    requestAnimationFrame(loop);
+  }
+  if(reduce){draw();paused=true}else requestAnimationFrame(loop);
 
-        searchBtn.addEventListener('click', () => {
-            searchModal.style.display = 'flex';
-            searchInput.focus();
-        });
-
-        searchClose.addEventListener('click', () => {
-            searchModal.style.display = 'none';
-            searchInput.value = '';
-            searchResults.innerHTML = '';
-        });
-
-        searchModal.addEventListener('click', (e) => {
-            if (e.target === searchModal) {
-                searchModal.style.display = 'none';
-                searchInput.value = '';
-                searchResults.innerHTML = '';
-            }
-        });
-
-        searchInput.addEventListener('input', (e) => {
-            const query = e.target.value.toLowerCase();
-            searchResults.innerHTML = '';
-            const results = [];
-
-            skills.forEach(skill => {
-                if (skill.toLowerCase().includes(query)) {
-                    results.push({ type: 'skill', value: skill });
-                }
-            });
-
-            projects.forEach(project => {
-                if (project.title.toLowerCase().includes(query) || project.description.toLowerCase().includes(query)) {
-                    results.push({ type: 'project', value: project.title });
-                }
-            });
-
-            results.forEach(result => {
-                const item = document.createElement('div');
-                item.classList.add('search-result-item');
-                item.textContent = `${result.type === 'skill' ? 'Skill' : 'Project'}: ${result.value}`;
-                item.addEventListener('click', () => {
-                    const sectionId = result.type === 'skill' ? 'skills' : 'projects';
-                    document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
-                    searchModal.style.display = 'none';
-                    searchInput.value = '';
-                    searchResults.innerHTML = '';
-                });
-                searchResults.appendChild(item);
-            });
-
-            if (results.length === 0) {
-                searchResults.innerHTML = '<div class="search-result-item">No results found</div>';
-            }
-        });
-
-        // Contact Form Submission (Simulation)
-        const contactForm = document.getElementById('contact-form');
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const formData = new FormData(contactForm);
-            const data = Object.fromEntries(formData);
-            console.log('Form Submitted:', data);
-            alert(`Thank you, ${data.name}! Your message has been sent.`);
-            contactForm.reset();
-        });
-
-        // Scroll to Top
-        const scrollToTop = document.querySelector('.scroll-to-top');
-        scrollToTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // Profile Tilt Effect
-        const profileContainer = document.querySelector('.profile-container');
-        profileContainer.addEventListener('mousemove', (e) => {
-            const rect = profileContainer.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            const tiltX = (y / rect.height) * 20;
-            const tiltY = -(x / rect.width) * 20;
-            profileContainer.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
-        });
-
-        profileContainer.addEventListener('mouseleave', () => {
-            profileContainer.style.transform = 'rotateX(0deg) rotateY(0deg)';
-        });
-    </script>
+  canvas.addEventListener("pointerdown",function(e){dragging=true;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId)});
+  canvas.addEventListener("pointermove",function(e){if(!dragging)return;yaw+=(e.clientX-lx)*0.008;pitch=Math.max(0.15,Math.min(1.35,pitch+(e.clientY-ly)*0.006));lx=e.clientX;ly=e.clientY;lastInteract=performance.now();if(reduce)draw()});
+  function end(){dragging=false;lastInteract=performance.now()}
+  canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
+})();
+</script>
 </body>
 </html>
