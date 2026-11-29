@@ -106,6 +106,10 @@ section.block:last-of-type{border-bottom:0}
 .paper h3{font-size:clamp(21px,2.3vw,26px);line-height:1.25;margin:0 0 12px;letter-spacing:-.01em}
 .paper p{margin:0 0 10px;color:var(--ink-2);max-width:62ch}
 .paper .authors{font-size:15px;color:var(--muted);margin:0}
+.paper-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:15px;font-weight:600}
+.cite{margin-top:14px;font-size:15px}
+.cite summary{cursor:pointer;color:var(--ink-2);font-weight:600}
+.cite pre{background:var(--mist);border:1px solid var(--line);border-radius:7px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.5;margin:10px 0 0}
 
 .work{list-style:none;margin:0;padding:0}
 .work li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;padding:22px 0;border-top:1px solid var(--line)}
@@ -272,7 +276,7 @@ footer a{color:#fff}
 
 <section class="block" id="research">
   <div class="wrap head">
-    <h2>Research<small>Papers, datasets and projects from the GeoAI4Cities Lab.</small></h2>
+    <h2>Research<small>Publications, datasets and projects from the GeoAI4Cities Lab.</small></h2>
     <div>
       <article class="paper">
         <span class="venue">ACM SIGSPATIAL 2026 · Full paper</span>
@@ -280,14 +284,35 @@ footer a{color:#fff}
         <p>A practical framework for generating the rare scenes that autonomous vehicles must handle safely. It carries diffusion-based image editing over to LiDAR through range-view representations and semantic-mask-guided edits.</p>
         <p class="authors">With Suchetan G U and Dr. Vaibhav Kumar. Accepted in the Applications Track (CORE-A, 31.5% acceptance rate).</p>
       </article>
+      <article class="paper">
+        <span class="venue">IEEE IGARSS 2025 · Brisbane</span>
+        <h3>Vid2Pos: Gaussian Splatting Approach for Localization in Outdoor Environments Using Lidar Point Clouds</h3>
+        <p>Vid2Pos finds an exact location from ordinary video by matching it against a 3D LiDAR map. It handles heavy point-cloud data efficiently, builds high-fidelity point clouds from video with Gaussian splatting, and matches them robustly to LiDAR, improving accuracy in dense, dynamic outdoor scenes.</p>
+        <p class="authors">Hemant, Shivam Chopra, Vaibhav Kumar. IGARSS 2025, IEEE International Geoscience and Remote Sensing Symposium, pp. 6311–6315.</p>
+        <div class="paper-links">
+          <a href="https://ieeexplore.ieee.org/document/11242592" target="_blank" rel="noopener">Read on IEEE Xplore</a>
+          <a href="https://doi.org/10.1109/IGARSS55030.2025.11242592" target="_blank" rel="noopener">DOI: 10.1109/IGARSS55030.2025.11242592</a>
+        </div>
+        <details class="cite"><summary>Cite this paper</summary>
+<pre>@inproceedings{hemant2025vid2pos,
+  title     = {Vid2Pos: Gaussian Splatting Approach for Localization in
+               Outdoor Environments Using Lidar Point Clouds},
+  author    = {Hemant and Chopra, Shivam and Kumar, Vaibhav},
+  booktitle = {IGARSS 2025 - 2025 IEEE International Geoscience and
+               Remote Sensing Symposium},
+  pages     = {6311--6315},
+  year      = {2025},
+  address   = {Brisbane, Australia},
+  doi       = {10.1109/IGARSS55030.2025.11242592}
+}</pre>
+        </details>
+      </article>
       <ul class="work">
         <li><h3>Multi-source 3D geospatial datasets</h3><span class="tag">Dataset</span>
           <p>Building multi-source 3D datasets for reconstruction and scene understanding of Indian environments, from dense markets in Bhopal to planned Chandigarh.</p></li>
         <li><h3>High-fidelity 3D meshes from laser scans</h3><span class="tag">TwinEarth.ai</span>
           <p>Realistic 3D meshes built from terrestrial laser scanner (TLS) point clouds processed in FARO software. Current work focuses on filling missing regions and gaps for large-scale scene reconstruction.</p>
           <figure class="shot"><img src="truck-mesh.jpg" alt="3D mesh of a fuel tanker truck reconstructed from a laser-scanned point cloud" width="743" height="353" loading="lazy" onerror="this.parentNode.remove()"></figure></li>
-        <li><h3>IGARSS 2025 paper</h3><span class="tag">Brisbane, 2025</span>
-          <p>Presented at the IEEE International Geoscience and Remote Sensing Symposium in Brisbane, Australia.</p></li>
         <li><h3>AI-enabled smart solar energy management</h3><span class="tag">8-month project</span>
           <p>AI-based forecasting, optimisation and allocation of solar energy across generation, storage and the grid, with TwinEarth.ai, IISER Bhopal and GeoAI4Cities.</p></li>
       </ul>
@@ -332,7 +357,7 @@ footer a{color:#fff}
           <li>Gold medal in volleyball, Inter IISER Sports Meet</li>
         </ul></div>
         <div class="year"><h3>2025</h3><ul>
-          <li>Presented a paper at IGARSS 2025, Brisbane, with a $1,500 travel grant</li>
+          <li>Presented Vid2Pos at IGARSS 2025, Brisbane, with a $1,500 travel grant</li>
           <li>Sports Council award for a key role in IISER Bhopal's overall championship at IISM 2025, NISER Odisha (sixth title in a row)</li>
         </ul></div>
         <div class="year"><h3>2024</h3><ul>
