@@ -118,6 +118,35 @@ section.block:last-of-type{border-bottom:0}
 .work p{grid-column:1/-1;margin:0;color:var(--ink-2);max-width:66ch}
 .work .tag{font-size:14px;color:var(--muted);white-space:nowrap;align-self:center}
 
+/* Ongoing work */
+#ongoing .head>*,.proj,.slider{min-width:0}
+.proj{padding:44px 0;border-top:1px solid var(--line)}
+.proj:first-child{padding-top:0;border-top:0}
+.proj:last-child{padding-bottom:0}
+.proj h3{font-size:clamp(21px,2.3vw,26px);line-height:1.25;letter-spacing:-.01em;margin:0 0 12px}
+.proj p{margin:0 0 12px;color:var(--ink-2);max-width:66ch}
+.proj-fig{margin:22px 0 0}
+.proj-fig img{background:#fff}
+.proj-fig .pad img{padding:10px}
+.proj-fig figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45;max-width:72ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 28px;margin:26px 0 0}
+.facts dt{font-weight:600;margin-bottom:2px}
+.facts dd{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.55}
+.slider{margin-top:22px}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.slide .g-open img{aspect-ratio:4/3;object-fit:contain;background:#fff;padding:10px}
+.slide.photo .g-open img{object-fit:cover;padding:0}
+.slide .g-open:focus-visible{outline-offset:-3px}
+.slide figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45;max-width:72ch}
+.slide-bar{display:flex;align-items:center;gap:8px;margin-top:10px}
+.slide-bar button{display:inline-flex;align-items:center;justify-content:center;height:42px;min-width:42px;padding:0;font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.slide-bar button:hover{border-color:var(--ink)}
+.slide-bar .s-play{margin-left:auto;padding:0 16px;min-width:84px}
+.s-count{min-width:56px;text-align:center;font-size:15px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.lb-full{margin-left:14px;font-weight:600}
+
 /* TwinEarth */
 .startup{background:var(--ink);color:#fff;border-radius:14px;padding:36px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px}
 .startup h3{font-size:30px;margin:0 0 12px;letter-spacing:-.015em}
@@ -183,6 +212,11 @@ footer a{color:#fff}
 
 /* Responsive */
 @media (max-width:900px){
+  .menu-btn{display:block}
+  nav.main{position:absolute;top:64px;left:0;right:0;background:var(--ink);display:none;border-top:1px solid rgba(255,255,255,.1)}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;padding:8px 16px 16px}
+  nav.main a{display:block;padding:12px}
   .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:36px}
   .scan{max-width:520px;margin:0 auto;order:2}
   .head{grid-template-columns:1fr;gap:24px}
@@ -192,11 +226,6 @@ footer a{color:#fff}
   section.block{padding:64px 0}
 }
 @media (max-width:760px){
-  .menu-btn{display:block}
-  nav.main{position:absolute;top:64px;left:0;right:0;background:var(--ink);display:none;border-top:1px solid rgba(255,255,255,.1)}
-  nav.main.open{display:block}
-  nav.main ul{flex-direction:column;padding:8px 16px 16px}
-  nav.main a{display:block;padding:12px}
   .areas{grid-template-columns:1fr}
   .area,.area:nth-child(even){padding:18px 0;border-right:0}
   .work li{grid-template-columns:1fr}
@@ -218,6 +247,7 @@ footer a{color:#fff}
     <nav class="main" id="nav" aria-label="Main">
       <ul>
         <li><a href="#research">Research</a></li>
+        <li><a href="#ongoing">Ongoing work</a></li>
         <li><a href="#twinearth">TwinEarth.ai</a></li>
         <li><a href="#achievements">Achievements</a></li>
         <li><a href="#gallery">Gallery</a></li>
@@ -320,6 +350,77 @@ footer a{color:#fff}
   </div>
 </section>
 
+<section class="block" id="ongoing">
+  <div class="wrap head">
+    <h2>Ongoing work<small>What I am building and testing now. Select an image to enlarge it.</small></h2>
+    <div>
+
+      <article class="proj">
+        <h3>3D trees that sway like real trees</h3>
+        <p>The goal is a 3D tree that moves like the real one in the wind, not one that only looks like it. A model will learn how a tree's shape sets its weight, stiffness, wind push and damping. During training, a physics simulator sways each tree and corrects the model against the measured sway.</p>
+        <p>A new tree is then built from images as a 3D Gaussian model, scaled to its real size, and put in simulated wind.</p>
+        <figure class="proj-fig"><button class="g-open pad" type="button" data-full aria-label="Enlarge: how the tree sway method works"><img src="tree-sway-method.jpg" alt="Diagram. Step 1: scanned trees with measured weight and sway train a model that learns how shape sets weight, stiffness, wind push and damping. Step 2: images of a new tree become a 3D Gaussian tree with branches, get physical properties from the model, are put in simulated wind, and the sway is compared with the real tree." width="1600" height="898" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The model learns from many scanned trees, then is tested on a new one.</figcaption></figure>
+        <dl class="facts">
+          <div><dt>Data</dt><dd>Public datasets only: laser scans from Wytham Woods (UK), Belgian trees that were scanned, cut and weighed, and sway recordings from the Motion of Trees dataset.</dd></div>
+          <div><dt>First check</dt><dd>With standard wood values and no trained model, the simulator was within 20% of the sway sensor on 8 of 11 Wytham trees, with a median error of 10%.</dd></div>
+          <div><dt>Next</dt><dd>Train the model, then test 3D Gaussian trees against Wytham trees kept out of training, with PhysGaussian as the baseline.</dd></div>
+        </dl>
+      </article>
+
+      <article class="proj">
+        <h3>Multispectral 3D reconstruction and scene understanding</h3>
+        <p>This project builds 3D models that carry spectral information as well as shape. Drone images in visible, red-edge and near-infrared light are brought together in one 3D scene, using techniques such as 3D Gaussian Splatting.</p>
+        <div class="slider" role="group" aria-roledescription="slideshow" aria-label="Images from the multispectral project">
+          <div class="track">
+            <figure class="slide photo"><button class="g-open" type="button" data-full aria-label="Enlarge: drone view, near-infrared band"><img src="multispectral-nir.jpg" alt="Drone view of houses, trees and a water tank in the near-infrared band" width="1264" height="936" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Near-infrared band. Trees and grass show up bright.</figcaption></figure>
+            <figure class="slide photo"><button class="g-open" type="button" data-full aria-label="Enlarge: drone view, red-edge band"><img src="multispectral-red-edge.jpg" alt="Drone view of houses, trees and a water tank in the red-edge band" width="1264" height="936" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The same view in the red-edge band.</figcaption></figure>
+            <figure class="slide photo"><button class="g-open" type="button" data-full aria-label="Enlarge: drone view, red band"><img src="multispectral-red.jpg" alt="Drone view of houses, trees and a water tank in the red band" width="1264" height="936" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The same view in the red band, where most trees turn dark.</figcaption></figure>
+            <figure class="slide photo"><button class="g-open" type="button" data-full aria-label="Enlarge: drone view, green band"><img src="multispectral-green.jpg" alt="Drone view of houses, trees and a water tank in the green band" width="1264" height="936" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The same view in the green band.</figcaption></figure>
+            <figure class="slide photo"><button class="g-open" type="button" data-full aria-label="Enlarge: drone view, blue band"><img src="multispectral-blue.jpg" alt="Drone view of houses, trees and a water tank in the blue band" width="1264" height="936" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The same view in the blue band.</figcaption></figure>
+            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: sample drone views"><img src="multispectral-views.jpg" alt="Twelve drone views of rooftops, roads, trees and dense housing" width="960" height="1040" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Sample views from the drone survey.</figcaption></figure>
+            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: camera positions and 3D points"><img src="multispectral-flight.jpg" alt="Camera positions along the flight path, drawn over a sparse 3D point cloud of the neighbourhood" width="770" height="695" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Camera positions along the flight, over the sparse 3D points.</figcaption></figure>
+            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: height above ground"><img src="multispectral-height.jpg" alt="Map of height above ground along the flight strip, with a close-up of one block showing buildings and a tree" width="1830" height="976" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Height above ground along the flight, with one block in detail.</figcaption></figure>
+          </div>
+          <div class="slide-bar" hidden>
+            <button type="button" class="s-prev" aria-label="Previous image"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="s-count"></span>
+            <button type="button" class="s-next" aria-label="Next image"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="s-play">Pause</button>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Focus</dt><dd>Consistency between bands, accurate geometry, and spectral values that hold from one viewpoint to the next.</dd></div>
+          <div><dt>Uses</dt><dd>Urban vegetation assessment, precision agriculture, ecological monitoring and sustainable urban planning.</dd></div>
+        </dl>
+      </article>
+
+      <article class="proj">
+        <h3>NIRSplat: 3D plants from RGB and near-infrared cameras</h3>
+        <p>Plants are hard to model in 3D when the light is poor, such as at dawn or dusk, under a canopy or indoors. Leaves reflect near-infrared (NIR) strongly, so NIR cameras are often expected to help. Before building anything new, NIRSplat tests that claim: does NIR really improve 3D geometry in low light?</p>
+        <p>I build dense 3D point clouds from RGB alone, NIR alone and both together as the light drops, and score each one against the normal-light 3D. Every test is fixed before any results are seen.</p>
+        <div class="slider" role="group" aria-roledescription="slideshow" aria-label="Images from the NIRSplat project">
+          <div class="track">
+            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: plant photos and 3D point clouds at three light levels"><img src="nirsplat-dark-photos.jpg" alt="Grid of a potted plant at normal light, 1/30 and 1/100 of the light. RGB and NIR photos are on top, with the 3D point clouds built from each below. NIR gives no 3D at 1/100 of the light." width="1260" height="1490" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>One plant at normal light and in simulated darkness, with the 3D built from each camera. Photos are not brightened.</figcaption></figure>
+            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: 3D accuracy chart"><img src="nirsplat-accuracy.jpg" alt="Bar chart of 3D accuracy (F-score). At 1/30 of the light: RGB 0.94, NIR 0.51, RGB and NIR together 0.94. At 1/100: RGB 0.83, NIR gives no 3D, RGB and NIR together 0.83." width="1600" height="901" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>3D accuracy of the plant in low light, where 1 matches the normal-light 3D. Bars are the average of three scenes and markers show each scene.</figcaption></figure>
+            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: 3D from real dark photos"><img src="nirsplat-real-dark.jpg" alt="Dense point clouds of a shrub, bike, toy figure, chairs and sofa, from normal-light photos on top and real dark photos below. The chairs and sofa gave no 3D in the dark." width="1600" height="618" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>3D from real dark RGB photos of five scenes. Two gave no 3D because the camera positions could not be found.</figcaption></figure>
+          </div>
+          <div class="slide-bar" hidden>
+            <button type="button" class="s-prev" aria-label="Previous image"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="s-count"></span>
+            <button type="button" class="s-next" aria-label="Next image"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="s-play">Pause</button>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Early findings</dt><dd>Darkness damages 3D mainly by breaking camera-pose estimation. In simulated darkness, NIR alone fails before RGB, and adding NIR to RGB brings no measurable gain.</dd></div>
+          <div><dt>Next</dt><dd>A real low-light capture with both cameras, to check whether this holds on real dark NIR images. The long-term goal is Gaussian-splatting models of vegetation.</dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
 <section class="block" id="twinearth">
   <div class="wrap head">
     <h2>TwinEarth.ai<small>Founder and Director</small></h2>
@@ -401,6 +502,7 @@ footer a{color:#fff}
   <img src="" alt="">
   <p></p>
   <button type="button" class="lb-close">Close</button>
+  <a class="lb-full" href="#" target="_blank" rel="noopener" hidden>Open full size</a>
 </dialog>
 
 <section class="block" id="education">
@@ -477,11 +579,47 @@ footer a{color:#fff}
   // Gallery lightbox
   var lb=document.getElementById("lightbox");
   if(lb&&typeof lb.showModal==="function"){
-    var lbImg=lb.querySelector("img"),lbCap=lb.querySelector("p");
-    document.querySelectorAll(".g-open").forEach(function(b){b.addEventListener("click",function(){var im=b.querySelector("img");lbImg.src=im.src;lbImg.alt=im.alt;lbCap.textContent=im.alt;lb.showModal()})});
+    var lbImg=lb.querySelector("img"),lbCap=lb.querySelector("p"),lbFull=lb.querySelector(".lb-full");
+    document.querySelectorAll(".g-open").forEach(function(b){b.addEventListener("click",function(){var im=b.querySelector("img");lbImg.src=im.src;lbImg.alt=im.alt;var fc=b.hasAttribute("data-full")&&b.closest("figure").querySelector("figcaption");lbCap.textContent=fc?fc.textContent:im.alt;lbFull.hidden=!fc;lbFull.href=im.src;lb.showModal()})});
     lb.querySelector(".lb-close").addEventListener("click",function(){lb.close()});
     lb.addEventListener("click",function(e){if(e.target===lb)lb.close()});
   } else {document.querySelectorAll(".g-open").forEach(function(b){b.addEventListener("click",function(){window.open(b.querySelector("img").src,"_blank")})})}
+
+  // Project slideshows: one image at a time, moves on by itself until someone takes over
+  var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".slider").forEach(function(sl){
+    var track=sl.querySelector(".track"),bar=sl.querySelector(".slide-bar"),count=sl.querySelector(".s-count"),play=sl.querySelector(".s-play");
+    var i=0,playing=!still,inView=false,hover=false,settle;
+    function all(){return Array.prototype.slice.call(track.children)}
+    function show(){
+      var s=all(),n=s.length;if(!n){sl.remove();return}
+      i=Math.min(i,n-1);bar.hidden=n<2;count.textContent=(i+1)+" / "+n;
+      s.forEach(function(f,k){f.inert=k!==i;if(inView&&(k===i||k===(i+1)%n||k===(i+n-1)%n))f.querySelector("img").loading="eager"});
+      play.textContent=playing?"Pause":"Play";play.setAttribute("aria-label",playing?"Pause slideshow":"Play slideshow");
+    }
+    function go(k,jump){
+      var s=all(),n=s.length,from=i;i=(k+n)%n;show();
+      track.scrollTo({left:s[i].offsetLeft-s[0].offsetLeft,behavior:jump||still||Math.abs(i-from)>1?"instant":"smooth"});
+    }
+    function stop(){if(playing){playing=false;show()}}
+    sl.querySelector(".s-prev").addEventListener("click",function(){stop();go(i-1)});
+    sl.querySelector(".s-next").addEventListener("click",function(){stop();go(i+1)});
+    play.addEventListener("click",function(){playing=!playing;show();if(playing)go(i+1)});
+    track.addEventListener("touchstart",stop,{passive:true});
+    track.addEventListener("wheel",function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY))stop()},{passive:true});
+    track.addEventListener("click",stop);
+    track.addEventListener("scroll",function(){clearTimeout(settle);settle=setTimeout(function(){
+      var s=all(),best=0;s.forEach(function(f,k){if(Math.abs(f.offsetLeft-s[0].offsetLeft-track.scrollLeft)<Math.abs(s[best].offsetLeft-s[0].offsetLeft-track.scrollLeft))best=k});
+      if(best!==i){i=best;show()}},140)});
+    track.addEventListener("mouseenter",function(){hover=true});
+    track.addEventListener("mouseleave",function(){hover=false});
+    window.addEventListener("resize",function(){if(track.isConnected)go(i,true)});
+    if("MutationObserver" in window)new MutationObserver(show).observe(track,{childList:true});
+    if("IntersectionObserver" in window)new IntersectionObserver(function(e){inView=e[e.length-1].isIntersecting;show()},{threshold:.35}).observe(track);
+    else{inView=true}
+    show();
+    setInterval(function(){if(playing&&inView&&!hover&&!document.hidden&&!track.contains(document.activeElement)&&all().length>1)go(i+1)},4500);
+  });
 
   // Active nav link
   if("IntersectionObserver" in window){
