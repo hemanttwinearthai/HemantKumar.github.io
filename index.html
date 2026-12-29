@@ -308,6 +308,20 @@ footer a{color:#fff}
   <div class="wrap head">
     <h2>Research<small>Publications, datasets and projects from the GeoAI4Cities Lab.</small></h2>
     <div>
+      <article class="paper" id="adaptivepointsplat">
+        <span class="venue">Under review</span>
+        <h3>AdaptivePointSplat: B-Spline Surface Priors for Aerial and Outdoor Scene Reconstruction</h3>
+        <p>3D models of cities built from drone images often have gaps, because many surfaces are plain, hidden or complex. In Gaussian splatting, those gaps become missing surfaces and floating artifacts. AdaptivePointSplat (APS) fits smooth B-spline surfaces to the point cloud and uses them to add Gaussians where coverage is thin.</p>
+        <p>Added to Scaffold-GS, APS improves PSNR by 6.71% and SSIM by 3.32%, and lowers LPIPS by 19.38%, across eight UAV benchmark scenes. It is also demonstrated on drone imagery of dense neighbourhoods and informal settlements in Bhopal.</p>
+        <p class="authors">Hemant, Gurudev Kumar, Chirayu Sakarkar, Vaibhav Kumar</p>
+      </article>
+      <article class="paper" id="lbsh">
+        <span class="venue">Under review</span>
+        <h3>Lorentz-Boosted Spherical Harmonics: Adaptive Angular Resolution for Directional Appearance</h3>
+        <p>3D Gaussian Splatting uses spherical harmonics (SH) to capture how colour changes with viewing angle. The same fixed basis serves every Gaussian, so when one is seen from only a few directions, much of its basis is poorly trained. Lorentz-Boosted Spherical Harmonics (LBSH) adapts the basis to the directions each Gaussian is seen from, using learnable Lorentz transformations, and keeps it orthonormal.</p>
+        <p>LBSH improves on degree-3 SH across several benchmarks, including Mip-NeRF 360, Tanks and Temples, and Deep Blending. Degree-2 LBSH improves PSNR with 29% fewer base appearance parameters, while SSIM and LPIPS improve or hold steady.</p>
+        <p class="authors">Gurudev Kumar, Hemant, Vaibhav Kumar</p>
+      </article>
       <article class="paper">
         <span class="venue">ACM SIGSPATIAL 2026 · Full paper</span>
         <h3>Translating Diffusion-Based Image Editing to LiDAR Point Clouds for Critical Edge Case Generation in Autonomous Driving Systems</h3>
