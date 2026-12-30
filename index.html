@@ -134,6 +134,7 @@ section.block:last-of-type{border-bottom:0}
 .proj p{margin:0 0 12px;color:var(--ink-2);max-width:84ch}
 .proj .collab{font-size:15px;color:var(--muted);margin-top:-6px}
 .proj-fig{margin:22px 0 0}
+.proj-fig video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#fff;border:1px solid var(--line);border-radius:8px}
 .proj-fig img{background:#fff}
 .proj-fig .pad img{padding:10px}
 .proj-fig figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45;max-width:72ch}
@@ -438,7 +439,7 @@ footer a{color:#fff}
         <p class="collab">In collaboration with Aman Pasi</p>
         <p>The goal is a 3D tree that moves like the real one in the wind, not one that only looks like it. A model will learn how a tree's shape sets its weight, stiffness, wind push and damping. During training, a physics simulator sways each tree and corrects the model against the measured sway.</p>
         <p>A new tree is then built from images as a 3D Gaussian model, scaled to its real size, and put in simulated wind.</p>
-        <figure class="proj-fig"><button class="g-open pad" type="button" data-full aria-label="Enlarge: how the tree sway method works"><img src="tree-sway-method.jpg" alt="Diagram. Step 1: scanned trees with measured weight and sway train a model that learns how shape sets weight, stiffness, wind push and damping. Step 2: images of a new tree become a 3D Gaussian tree with branches, get physical properties from the model, are put in simulated wind, and the sway is compared with the real tree." width="1600" height="898" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The model learns from many scanned trees, then is tested on a new one.</figcaption></figure>
+        <figure class="proj-fig"><video class="auto-video" src="tree-sway-video.mp4" poster="tree-sway-method.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. Scanned trees with measured weight and sway train a model that learns how shape sets weight, stiffness, wind push and damping. Images of a new tree become a 3D Gaussian tree, wind is added in the simulator, and its sway is compared with the real tree."></video><figcaption>The model learns from many scanned trees, then is tested on a new one. The motion is an illustration, not measured data.</figcaption></figure>
         <dl class="facts">
           <div><dt>Data</dt><dd>Public datasets only: laser scans from Wytham Woods (UK), Belgian trees that were scanned, cut and weighed, and sway recordings from the Motion of Trees dataset.</dd></div>
           <div><dt>First check</dt><dd>With standard wood values and no trained model, the simulator was within 20% of the sway sensor on 8 of 11 Wytham trees, with a median error of 10%.</dd></div>
