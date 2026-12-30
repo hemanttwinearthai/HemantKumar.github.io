@@ -82,13 +82,14 @@ nav.main a:hover,nav.main a[aria-current="true"]{color:#fff;background:rgba(255,
 /* Sections */
 section.block{padding:96px 0;border-bottom:1px solid var(--line)}
 section.block:last-of-type{border-bottom:0}
-.head{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px}
-.head h2{font-size:28px;line-height:1.15;letter-spacing:-.01em;margin:0;font-weight:700;position:sticky;top:96px;align-self:start}
-.head h2 small{display:block;font-size:15px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:8px;line-height:1.5}
+.head{display:grid;grid-template-columns:minmax(0,1fr);gap:32px}
+.head h2{font-size:clamp(28px,3vw,36px);line-height:1.15;letter-spacing:-.015em;margin:0;font-weight:700}
+.head h2 small{display:block;font-size:16px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:8px;line-height:1.5}
 
 /* Focus areas */
-.side{align-self:start;position:sticky;top:96px}
-.side h2{position:static;margin-bottom:20px}
+.head.with-photo{grid-template-columns:260px minmax(0,1fr);gap:32px 40px}
+.side{display:contents}
+.side h2{grid-column:1/-1}
 .desk{width:100%;height:auto;max-width:260px;aspect-ratio:1/1;object-fit:cover;object-position:30% 30%;border-radius:var(--radius)}
 .product{margin:6px 0 18px;background:#fff;border-radius:8px;padding:10px}
 .product img{width:100%;height:auto}
@@ -105,7 +106,7 @@ section.block:last-of-type{border-bottom:0}
 .paper:last-child{margin-bottom:0}
 .paper .venue{display:inline-block;background:var(--teal-soft);color:var(--teal);font-weight:600;font-size:14px;padding:4px 10px;border-radius:5px;margin-bottom:14px}
 .paper h3{font-size:clamp(21px,2.3vw,26px);line-height:1.25;margin:0 0 12px;letter-spacing:-.01em}
-.paper p{margin:0 0 10px;color:var(--ink-2);max-width:62ch}
+.paper p{margin:0 0 10px;color:var(--ink-2);max-width:84ch}
 .paper .authors{font-size:15px;color:var(--muted);margin:0}
 .paper-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:15px;font-weight:600}
 .cite{margin-top:14px;font-size:15px}
@@ -125,7 +126,7 @@ section.block:last-of-type{border-bottom:0}
 .proj:first-child{padding-top:0;border-top:0}
 .proj:last-child{padding-bottom:0}
 .proj h3{font-size:clamp(21px,2.3vw,26px);line-height:1.25;letter-spacing:-.01em;margin:0 0 12px}
-.proj p{margin:0 0 12px;color:var(--ink-2);max-width:66ch}
+.proj p{margin:0 0 12px;color:var(--ink-2);max-width:84ch}
 .proj .collab{font-size:15px;color:var(--muted);margin-top:-6px}
 .proj-fig{margin:22px 0 0}
 .proj-fig img{background:#fff}
@@ -138,7 +139,7 @@ section.block:last-of-type{border-bottom:0}
 .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:8px}
 .track::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
-.slide .g-open img{aspect-ratio:4/3;object-fit:contain;background:#fff;padding:10px}
+.slide .g-open img{aspect-ratio:16/10;max-height:max(420px,calc(100vh - 140px));object-fit:contain;background:#fff;padding:10px}
 .slide.photo .g-open img{object-fit:cover;padding:0}
 .slide .g-open:focus-visible{outline-offset:-3px}
 .slide figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45;max-width:72ch}
@@ -163,7 +164,7 @@ section.block:last-of-type{border-bottom:0}
 
 .agentic{grid-column:1/-1;border-top:1px solid #34505c;padding-top:32px}
 .agentic h3{font-size:24px}
-.agentic p{max-width:66ch}
+.agentic p{max-width:84ch}
 .agentic video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#05080f;margin-top:20px}
 .agentic .try{margin:16px 0 0}
 .agentic a{overflow-wrap:anywhere}
@@ -228,15 +229,15 @@ footer a{color:#fff}
   nav.main a{display:block;padding:12px}
   .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:36px}
   .scan{max-width:520px;margin:0 auto;order:2}
-  .head{grid-template-columns:1fr;gap:24px}
-  .head h2,.side{position:static}
+  .head,.head.with-photo{grid-template-columns:minmax(0,1fr);gap:24px}
   .desk{max-width:220px}
   .startup,.contact{grid-template-columns:1fr}
+  .slide .g-open img{aspect-ratio:4/3}
   section.block{padding:64px 0}
 }
 @media (max-width:760px){
   .areas{grid-template-columns:1fr}
-  .area,.area:nth-child(even){padding:18px 0;border-right:0}
+  .area:nth-child(odd),.area:nth-child(even){padding:18px 0;border-right:0}
   .work li{grid-template-columns:1fr}
   .work .tag{align-self:start}
   .year{grid-template-columns:1fr;gap:6px}
@@ -297,7 +298,7 @@ footer a{color:#fff}
 </section>
 
 <section class="block" id="focus">
-  <div class="wrap head">
+  <div class="wrap head with-photo">
     <div class="side">
       <h2>What I work on</h2>
       <img class="desk" src="hemant-desk.jpg" alt="Hemant Kumar at his workstation in the GeoAI4Cities Lab" width="597" height="597" loading="lazy" onerror="this.remove()">
