@@ -125,6 +125,7 @@ section.block:last-of-type{border-bottom:0}
 .proj:last-child{padding-bottom:0}
 .proj h3{font-size:clamp(21px,2.3vw,26px);line-height:1.25;letter-spacing:-.01em;margin:0 0 12px}
 .proj p{margin:0 0 12px;color:var(--ink-2);max-width:66ch}
+.proj .collab{font-size:15px;color:var(--muted);margin-top:-6px}
 .proj-fig{margin:22px 0 0}
 .proj-fig img{background:#fff}
 .proj-fig .pad img{padding:10px}
@@ -371,6 +372,7 @@ footer a{color:#fff}
 
       <article class="proj">
         <h3>3D trees that sway like real trees</h3>
+        <p class="collab">In collaboration with Aman Pasi</p>
         <p>The goal is a 3D tree that moves like the real one in the wind, not one that only looks like it. A model will learn how a tree's shape sets its weight, stiffness, wind push and damping. During training, a physics simulator sways each tree and corrects the model against the measured sway.</p>
         <p>A new tree is then built from images as a 3D Gaussian model, scaled to its real size, and put in simulated wind.</p>
         <figure class="proj-fig"><button class="g-open pad" type="button" data-full aria-label="Enlarge: how the tree sway method works"><img src="tree-sway-method.jpg" alt="Diagram. Step 1: scanned trees with measured weight and sway train a model that learns how shape sets weight, stiffness, wind push and damping. Step 2: images of a new tree become a 3D Gaussian tree with branches, get physical properties from the model, are put in simulated wind, and the sway is compared with the real tree." width="1600" height="898" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The model learns from many scanned trees, then is tested on a new one.</figcaption></figure>
@@ -383,6 +385,7 @@ footer a{color:#fff}
 
       <article class="proj">
         <h3>Multispectral 3D reconstruction and scene understanding</h3>
+        <p class="collab">In collaboration with Gyanaranjan Samal</p>
         <p>This project builds 3D models that carry spectral information as well as shape. Drone images in visible, red-edge and near-infrared light are brought together in one 3D scene, using techniques such as 3D Gaussian Splatting.</p>
         <div class="slider" role="group" aria-roledescription="slideshow" aria-label="Images from the multispectral project">
           <div class="track">
@@ -410,6 +413,7 @@ footer a{color:#fff}
 
       <article class="proj">
         <h3>NIRSplat: 3D plants from RGB and near-infrared cameras</h3>
+        <p class="collab">In collaboration with Chirayu Sakarkar</p>
         <p>Plants are hard to model in 3D when the light is poor, such as at dawn or dusk, under a canopy or indoors. Leaves reflect near-infrared (NIR) strongly, so NIR cameras are often expected to help. Before building anything new, NIRSplat tests that claim: does NIR really improve 3D geometry in low light?</p>
         <p>I build dense 3D point clouds from RGB alone, NIR alone and both together as the light drops, and score each one against the normal-light 3D. Every test is fixed before any results are seen.</p>
         <div class="slider" role="group" aria-roledescription="slideshow" aria-label="Images from the NIRSplat project">
