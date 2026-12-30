@@ -110,6 +110,7 @@ section.block:last-of-type{border-bottom:0}
 .paper .authors{font-size:15px;color:var(--muted);margin:0;max-width:none}
 .paper .facts+.authors{margin-top:24px}
 .paper-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:15px;font-weight:600}
+.paper-links span{font-weight:400;color:var(--muted)}
 .cite{margin-top:14px;font-size:15px}
 .cite summary{cursor:pointer;color:var(--ink-2);font-weight:600}
 .cite pre{background:var(--mist);border:1px solid var(--line);border-radius:7px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.5;margin:10px 0 0}
@@ -285,7 +286,7 @@ footer a{color:#fff}
       <p class="lede">I work on LiDAR point clouds, 3D scene understanding and geospatial AI at the GeoAI4Cities Lab, Department of Data Science and Engineering, IISER Bhopal. Through TwinEarth.ai, I turn that research into accurate 3D models of Indian cities.</p>
       <div class="actions">
         <a class="btn btn-primary" href="mailto:hemant23@iiserb.ac.in">Email me</a>
-        <a class="btn btn-ghost" id="cv-btn" href="cv.pdf" download="Hemant_Kumar_CV.pdf" hidden>Download CV</a>
+        <a class="btn btn-ghost" id="cv-btn" href="cv.pdf" download="Hemant_Kumar_CV.pdf">Download CV</a>
         <a class="btn btn-ghost" href="#research">See my research</a>
       </div>
       <div class="socials">
@@ -363,7 +364,8 @@ footer a{color:#fff}
         </dl>
         <p class="authors">Suchetan G. Uppur, Hemant, Vaibhav Kumar. SIGSPATIAL 2026, Riverside, California. Applications Track (CORE-A, 31.5% acceptance rate). Figures from the paper, CC BY-NC-ND 4.0.</p>
         <div class="paper-links">
-          <a href="https://doi.org/10.1145/3841645.3843288" target="_blank" rel="noopener">DOI: 10.1145/3841645.3843288</a>
+          <a href="https://arxiv.org/abs/2511.17269" target="_blank" rel="noopener">Read the arXiv version (Range-EDIT)</a>
+          <span>DOI: 10.1145/3841645.3843288</span>
         </div>
         <details class="cite"><summary>Cite this paper</summary>
 <pre>@inproceedings{uppur2026translating,
@@ -650,7 +652,7 @@ footer a{color:#fff}
   // Show CV button only if cv.pdf exists
   var cv=document.getElementById("cv-btn");
   if(cv&&window.fetch&&location.protocol.indexOf("http")===0){
-    fetch("cv.pdf",{method:"HEAD"}).then(function(r){if(r.ok)cv.hidden=false}).catch(function(){});
+    fetch("cv.pdf",{method:"HEAD"}).then(function(r){if(!r.ok)cv.hidden=true}).catch(function(){});
   }
 
   // Earlier years toggle
