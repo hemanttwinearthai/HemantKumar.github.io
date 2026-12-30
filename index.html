@@ -53,8 +53,8 @@ nav.main a:hover,nav.main a[aria-current="true"]{color:#fff;background:rgba(255,
 
 /* Hero */
 .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center;min-height:min(640px,88vh);padding-top:48px;padding-bottom:48px}
-.hero-text{position:relative;z-index:2}
+.hero .wrap{position:relative;z-index:2;display:flex;align-items:center;min-height:min(760px,calc(100vh - 64px));padding-top:56px;padding-bottom:72px}
+.hero-text{max-width:680px}
 .who{display:flex;align-items:center;gap:14px;margin-bottom:28px}
 .avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--lime);background:#24343f;flex:none}
 .avatar-fallback{display:grid;place-items:center;font-weight:700;color:var(--lime)}
@@ -72,12 +72,15 @@ nav.main a:hover,nav.main a[aria-current="true"]{color:#fff;background:rgba(255,
 .socials a{color:#b7c4ca;text-decoration:none;border-bottom:1px solid rgba(183,196,202,.35);padding-bottom:1px}
 .socials a:hover{color:#fff;border-color:#fff}
 
-.scan{position:relative;aspect-ratio:1/1;max-height:600px;width:100%}
-.scan canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
-.scan canvas:active{cursor:grabbing}
-.scan figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:13px;color:#7f9099}
-.legend{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:8px;font-size:12px;color:#7f9099}
-.legend i{display:block;width:90px;height:6px;border-radius:3px;background:linear-gradient(90deg,#2b4c7e,#2e8b87,#9bc53d,#f2c14e)}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;background:var(--ink)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(20,33,43,.93) 0,rgba(20,33,43,.88) calc(50% + 40px),rgba(20,33,43,.35) calc(50% + 290px),rgba(20,33,43,0) calc(50% + 500px)),linear-gradient(0deg,rgba(20,33,43,.75) 0,rgba(20,33,43,0) 22%)}
+.hero-note{position:absolute;right:24px;bottom:18px;z-index:3;display:flex;align-items:center;gap:14px;margin:0;font-size:13px;color:#b7c4ca}
+.hero-note button{font:inherit;font-weight:600;color:#fff;background:rgba(20,33,43,.7);border:1px solid rgba(255,255,255,.4);border-radius:7px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.hero-note button:hover{border-color:#fff}
+@media (max-width:900px){
+  .hero::after{background:linear-gradient(0deg,rgba(20,33,43,.86),rgba(20,33,43,.74))}
+  .hero-note{left:24px;justify-content:space-between}
+}
 
 /* Sections */
 section.block{padding:96px 0;border-bottom:1px solid var(--line)}
@@ -231,8 +234,7 @@ footer a{color:#fff}
   nav.main.open{display:block}
   nav.main ul{flex-direction:column;padding:8px 16px 16px}
   nav.main a{display:block;padding:12px}
-  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:36px}
-  .scan{max-width:520px;margin:0 auto;order:2}
+  .hero .wrap{padding-top:36px;padding-bottom:84px}
   .head,.head.with-photo{grid-template-columns:minmax(0,1fr);gap:24px}
   .desk{max-width:220px}
   .startup,.contact{grid-template-columns:1fr}
@@ -250,7 +252,7 @@ footer a{color:#fff}
   .slider.wide .g-open img{aspect-ratio:3/2}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{header.site,.scan,form.msg,.more-btn{display:none}.hero{background:none;color:#000}.year.extra{display:grid}}
+@media print{header.site,.hero-video,.hero-note,form.msg,.more-btn{display:none}.hero{background:none;color:#000}.year.extra{display:grid}}
 </style>
 </head>
 <body>
@@ -276,6 +278,8 @@ footer a{color:#fff}
 
 <main id="main">
 <section class="hero" id="top">
+  <video class="hero-video auto-video" id="hero-video" src="hero-point-cloud.mp4" poster="hero-point-cloud.jpg" width="1600" height="900" muted loop playsinline preload="auto" disablepictureinpicture aria-label="Drone point cloud of city blocks. New points, shown in red, fill the gaps, then the scene is coloured by height."></video>
+  <p class="hero-note"><span>Drone point cloud with its gaps being filled. New points are red.</span><button type="button" id="hero-pause">Pause video</button></p>
   <div class="wrap">
     <div class="hero-text">
       <div class="who">
@@ -295,11 +299,6 @@ footer a{color:#fff}
         <a href="https://geoai4cities.com/" target="_blank" rel="noopener">GeoAI4Cities Lab</a>
       </div>
     </div>
-    <figure class="scan" aria-label="Animated point cloud of a city block, coloured by height">
-      <canvas id="cloud"></canvas>
-      <div class="legend" aria-hidden="true">ground <i></i> roof</div>
-      <figcaption>Simulated LiDAR scan of a city block. Drag to rotate.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -734,86 +733,13 @@ footer a{color:#fff}
     Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
   }
 
-  // Point cloud
-  var canvas=document.getElementById("cloud");
-  if(!canvas||!canvas.getContext)return;
-  var ctx=canvas.getContext("2d");
-  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
-  var P=[];// x,y(height),z
-  var S=10;
-  // ground with roads
-  for(var i=0;i<2600;i++){var x=(rnd()*2-1)*S,z=(rnd()*2-1)*S;P.push([x,rnd()*0.05,z])}
-  // buildings on a grid, leaving roads
-  var blocks=[];
-  for(var gx=-3;gx<=2;gx++)for(var gz=-3;gz<=2;gz++){
-    if(rnd()<0.18)continue;
-    var bx=gx*3.2+0.6,bz=gz*3.2+0.6,w=1.2+rnd()*1.3,d=1.2+rnd()*1.3,h=0.8+Math.pow(rnd(),1.6)*6;
-    blocks.push([bx,bz,w,d,h]);
+  // Hero background video: pause button
+  var hv=document.getElementById("hero-video"),hp=document.getElementById("hero-pause");
+  if(hv&&hp){
+    var hs=function(){hp.textContent=hv.paused?"Play video":"Pause video"};
+    hv.addEventListener("play",hs);hv.addEventListener("pause",hs);hs();
+    hp.addEventListener("click",function(){if(hv.paused)hv.play();else hv.pause()});
   }
-  blocks.forEach(function(b){
-    var bx=b[0],bz=b[1],w=b[2],d=b[3],h=b[4],n=Math.round(60+w*d*22),k;
-    for(k=0;k<n;k++)P.push([bx+rnd()*w,h,bz+rnd()*d]);
-    var wn=Math.round(h*(w+d)*9);
-    for(k=0;k<wn;k++){var t=rnd()*2*(w+d),y=rnd()*h,x,z;
-      if(t<w){x=bx+t;z=bz}else if(t<w+d){x=bx+w;z=bz+t-w}else if(t<2*w+d){x=bx+t-w-d;z=bz+d}else{x=bx;z=bz+t-2*w-d}
-      P.push([x,y,z])}
-  });
-  // trees
-  for(var tr=0;tr<26;tr++){var tx=(rnd()*2-1)*S*.95,tz=(rnd()*2-1)*S*.95,r=.35+rnd()*.3,ty=.6+rnd()*.5;
-    for(var q=0;q<45;q++){var u=rnd()*2-1,th=rnd()*6.283,s=Math.sqrt(1-u*u);P.push([tx+r*s*Math.cos(th),ty+r*u,tz+r*s*Math.sin(th)])}}
-  var maxH=0;P.forEach(function(p){if(p[1]>maxH)maxH=p[1]});
-  var stops=[[43,76,126],[46,139,135],[155,197,61],[242,193,78]];
-  function col(t){t=Math.max(0,Math.min(1,t))*(stops.length-1);var i=Math.min(stops.length-2,Math.floor(t)),f=t-i,a=stops[i],b=stops[i+1];
-    return "rgb("+Math.round(a[0]+(b[0]-a[0])*f)+","+Math.round(a[1]+(b[1]-a[1])*f)+","+Math.round(a[2]+(b[2]-a[2])*f)+")"}
-  var C=P.map(function(p){return col(Math.pow(p[1]/maxH,.7))});
-  var R=P.map(function(p){return Math.sqrt(p[0]*p[0]+p[2]*p[2])});
-  // bucket by colour for fast drawing
-  var buckets={};C.forEach(function(c,i){(buckets[c]=buckets[c]||[]).push(i)});
-  var keys=Object.keys(buckets);
-
-  var W=0,H=0,dpr=1;
-  function size(){dpr=Math.min(window.devicePixelRatio||1,2);var r=canvas.getBoundingClientRect();W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
-  size();window.addEventListener("resize",function(){size();if(reduce||paused)draw()});
-
-  var yaw=0.7,pitch=0.62,start=performance.now(),dragging=false,lx=0,ly=0,paused=false,lastInteract=0;
-  var scanMax=S*1.45,scanDur=reduce?0:2600;
-
-  function draw(now){
-    now=now||performance.now();
-    ctx.clearRect(0,0,W,H);
-    var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-    var scale=Math.min(W,H)/(S*2.3),cam=28,ox=W/2,oy=H*0.56;
-    var reach=scanDur?Math.min(1,(now-start)/scanDur)*scanMax:scanMax;
-    var ps=Math.max(1.1,Math.min(W,H)/360);
-    for(var k=0;k<keys.length;k++){
-      ctx.fillStyle=keys[k];var arr=buckets[keys[k]];
-      for(var j=0;j<arr.length;j++){var i=arr[j];if(R[i]>reach)continue;var p=P[i];
-        var x=p[0]*cy-p[2]*sy,z=p[0]*sy+p[2]*cy,y=p[1]-1.5;
-        var y2=y*cp-z*sp,z2=y*sp+z*cp;var f=cam/(cam+z2);
-        ctx.fillRect(ox+x*f*scale,oy-y2*f*scale,ps,ps)}
-    }
-    // scan ring during reveal
-    if(reach<scanMax){ctx.strokeStyle="rgba(242,193,78,.55)";ctx.lineWidth=1.5;ctx.beginPath();
-      for(var a=0;a<=64;a++){var t=a/64*6.283,x0=Math.cos(t)*reach,z0=Math.sin(t)*reach;var x=x0*cy-z0*sy,z=x0*sy+z0*cy,y=-1.5;var y2=y*cp-z*sp,z2=y*sp+z*cp,f=cam/(cam+z2);
-        var X=ox+x*f*scale,Y=oy-y2*f*scale;a?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.stroke()}
-  }
-  var visible=true;
-  if("IntersectionObserver" in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(canvas)}
-  function loop(now){
-    if(visible&&!document.hidden){
-      if(!dragging&&!reduce&&now-lastInteract>2500)yaw+=0.0022;
-      draw(now);
-    }
-    requestAnimationFrame(loop);
-  }
-  if(reduce){draw();paused=true}else requestAnimationFrame(loop);
-
-  canvas.addEventListener("pointerdown",function(e){dragging=true;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener("pointermove",function(e){if(!dragging)return;yaw+=(e.clientX-lx)*0.008;pitch=Math.max(0.15,Math.min(1.35,pitch+(e.clientY-ly)*0.006));lx=e.clientX;ly=e.clientY;lastInteract=performance.now();if(reduce)draw()});
-  function end(){dragging=false;lastInteract=performance.now()}
-  canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
 })();
 </script>
 </body>
