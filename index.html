@@ -431,7 +431,7 @@ footer a{color:#fff}
 
 <section class="block" id="ongoing">
   <div class="wrap head">
-    <h2>Ongoing work<small>What I am building and testing now. Select an image to enlarge it.</small></h2>
+    <h2>Ongoing work<small>What I am building and testing now.</small></h2>
     <div>
 
       <article class="proj">
@@ -451,24 +451,7 @@ footer a{color:#fff}
         <h3>Multispectral 3D reconstruction and scene understanding</h3>
         <p class="collab">In collaboration with Gyanaranjan Samal</p>
         <p>This project builds 3D models that carry spectral information as well as shape. Drone images in visible, red-edge and near-infrared light are brought together in one 3D scene, using techniques such as 3D Gaussian Splatting.</p>
-        <div class="slider" role="group" aria-roledescription="slideshow" aria-label="Images from the multispectral project">
-          <div class="track">
-            <figure class="slide photo"><button class="g-open" type="button" data-full aria-label="Enlarge: drone view, near-infrared band"><img src="multispectral-nir.jpg" alt="Drone view of houses, trees and a water tank in the near-infrared band" width="1264" height="936" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Near-infrared band. Trees and grass show up bright.</figcaption></figure>
-            <figure class="slide photo"><button class="g-open" type="button" data-full aria-label="Enlarge: drone view, red-edge band"><img src="multispectral-red-edge.jpg" alt="Drone view of houses, trees and a water tank in the red-edge band" width="1264" height="936" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The same view in the red-edge band.</figcaption></figure>
-            <figure class="slide photo"><button class="g-open" type="button" data-full aria-label="Enlarge: drone view, red band"><img src="multispectral-red.jpg" alt="Drone view of houses, trees and a water tank in the red band" width="1264" height="936" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The same view in the red band, where most trees turn dark.</figcaption></figure>
-            <figure class="slide photo"><button class="g-open" type="button" data-full aria-label="Enlarge: drone view, green band"><img src="multispectral-green.jpg" alt="Drone view of houses, trees and a water tank in the green band" width="1264" height="936" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The same view in the green band.</figcaption></figure>
-            <figure class="slide photo"><button class="g-open" type="button" data-full aria-label="Enlarge: drone view, blue band"><img src="multispectral-blue.jpg" alt="Drone view of houses, trees and a water tank in the blue band" width="1264" height="936" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The same view in the blue band.</figcaption></figure>
-            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: sample drone views"><img src="multispectral-views.jpg" alt="Twelve drone views of rooftops, roads, trees and dense housing" width="960" height="1040" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Sample views from the drone survey.</figcaption></figure>
-            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: camera positions and 3D points"><img src="multispectral-flight.jpg" alt="Camera positions along the flight path, drawn over a sparse 3D point cloud of the neighbourhood" width="770" height="695" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Camera positions along the flight, over the sparse 3D points.</figcaption></figure>
-            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: height above ground"><img src="multispectral-height.jpg" alt="Map of height above ground along the flight strip, with a close-up of one block showing buildings and a tree" width="1830" height="976" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Height above ground along the flight, with one block in detail.</figcaption></figure>
-          </div>
-          <div class="slide-bar" hidden>
-            <button type="button" class="s-prev" aria-label="Previous image"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <span class="s-count"></span>
-            <button type="button" class="s-next" aria-label="Next image"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" class="s-play">Pause</button>
-          </div>
-        </div>
+        <figure class="proj-fig"><video class="auto-video" src="multispectral-video.mp4" poster="multispectral-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. A drone photographs the city in blue, green, red, red-edge and near-infrared light. Trees that are dark in red turn bright in near-infrared. Building and tree heights appear in 3D. The goal is one 3D scene that keeps shape and spectrum together."></video><figcaption>From drone photos in five bands towards one 3D scene. The brightness chart is measured from these photos and is not calibrated.</figcaption></figure>
         <dl class="facts">
           <div><dt>Focus</dt><dd>Consistency between bands, accurate geometry, and spectral values that hold from one viewpoint to the next.</dd></div>
           <div><dt>Uses</dt><dd>Urban vegetation assessment, precision agriculture, ecological monitoring and sustainable urban planning.</dd></div>
@@ -480,19 +463,7 @@ footer a{color:#fff}
         <p class="collab">In collaboration with Chirayu Sakarkar</p>
         <p>Plants are hard to model in 3D when the light is poor, such as at dawn or dusk, under a canopy or indoors. Leaves reflect near-infrared (NIR) strongly, so NIR cameras are often expected to help. Before building anything new, NIRSplat tests that claim: does NIR really improve 3D geometry in low light?</p>
         <p>I build dense 3D point clouds from RGB alone, NIR alone and both together as the light drops, and score each one against the normal-light 3D. Every test is fixed before any results are seen.</p>
-        <div class="slider" role="group" aria-roledescription="slideshow" aria-label="Images from the NIRSplat project">
-          <div class="track">
-            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: plant photos and 3D point clouds at three light levels"><img src="nirsplat-dark-photos.jpg" alt="Grid of a potted plant at normal light, 1/30 and 1/100 of the light. RGB and NIR photos are on top, with the 3D point clouds built from each below. NIR gives no 3D at 1/100 of the light." width="1260" height="1490" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>One plant at normal light and in simulated darkness, with the 3D built from each camera. Photos are not brightened.</figcaption></figure>
-            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: 3D accuracy chart"><img src="nirsplat-accuracy.jpg" alt="Bar chart of 3D accuracy (F-score). At 1/30 of the light: RGB 0.94, NIR 0.51, RGB and NIR together 0.94. At 1/100: RGB 0.83, NIR gives no 3D, RGB and NIR together 0.83." width="1600" height="901" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>3D accuracy of the plant in low light, where 1 matches the normal-light 3D. Bars are the average of three scenes and markers show each scene.</figcaption></figure>
-            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: 3D from real dark photos"><img src="nirsplat-real-dark.jpg" alt="Dense point clouds of a shrub, bike, toy figure, chairs and sofa, from normal-light photos on top and real dark photos below. The chairs and sofa gave no 3D in the dark." width="1600" height="618" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>3D from real dark RGB photos of five scenes. Two gave no 3D because the camera positions could not be found.</figcaption></figure>
-          </div>
-          <div class="slide-bar" hidden>
-            <button type="button" class="s-prev" aria-label="Previous image"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <span class="s-count"></span>
-            <button type="button" class="s-next" aria-label="Next image"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" class="s-play">Pause</button>
-          </div>
-        </div>
+        <figure class="proj-fig"><video class="auto-video" src="nirsplat-video.mp4" poster="nirsplat-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. A plant is photographed by an RGB and a near-infrared camera at normal light, 1/30 and 1/100 of the light. RGB still gives 3D at 1/100, NIR does not. 3D accuracy is 0.94 for RGB, 0.51 for NIR and 0.94 for both at 1/30, and 0.83, none and 0.83 at 1/100. From real dark RGB photos, 3 of 5 scenes could be rebuilt."></video><figcaption>How NIRSplat tests 3D in low light, and the results so far. Darkness is simulated, except in the five real dark scenes. Photos are not brightened.</figcaption></figure>
         <dl class="facts">
           <div><dt>Early findings</dt><dd>Darkness damages 3D mainly by breaking camera-pose estimation. In simulated darkness, NIR alone fails before RGB, and adding NIR to RGB brings no measurable gain.</dd></div>
           <div><dt>Next</dt><dd>A real low-light capture with both cameras, to check whether this holds on real dark NIR images. The long-term goal is Gaussian-splatting models of vegetation.</dd></div>
