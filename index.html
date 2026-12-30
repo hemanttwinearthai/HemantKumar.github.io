@@ -102,6 +102,7 @@ section.block:last-of-type{border-bottom:0}
 
 /* Featured paper */
 .paper{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:var(--radius);padding:28px 30px;margin-bottom:36px}
+.paper:last-child{margin-bottom:0}
 .paper .venue{display:inline-block;background:var(--teal-soft);color:var(--teal);font-weight:600;font-size:14px;padding:4px 10px;border-radius:5px;margin-bottom:14px}
 .paper h3{font-size:clamp(21px,2.3vw,26px);line-height:1.25;margin:0 0 12px;letter-spacing:-.01em}
 .paper p{margin:0 0 10px;color:var(--ink-2);max-width:62ch}
@@ -307,7 +308,7 @@ footer a{color:#fff}
 
 <section class="block" id="research">
   <div class="wrap head">
-    <h2>Research<small>Publications, datasets and projects from the GeoAI4Cities Lab.</small></h2>
+    <h2>Research<small>Papers from the GeoAI4Cities Lab.</small></h2>
     <div>
       <article class="paper" id="adaptivepointsplat">
         <span class="venue">Under review</span>
@@ -352,15 +353,6 @@ footer a{color:#fff}
 }</pre>
         </details>
       </article>
-      <ul class="work">
-        <li><h3>Multi-source 3D geospatial datasets</h3><span class="tag">Dataset</span>
-          <p>Building multi-source 3D datasets for reconstruction and scene understanding of Indian environments, from dense markets in Bhopal to planned Chandigarh.</p></li>
-        <li><h3>High-fidelity 3D meshes from laser scans</h3><span class="tag">TwinEarth.ai</span>
-          <p>Realistic 3D meshes built from terrestrial laser scanner (TLS) point clouds processed in FARO software. Current work focuses on filling missing regions and gaps for large-scale scene reconstruction.</p>
-          <figure class="shot"><img src="truck-mesh.jpg" alt="3D mesh of a fuel tanker truck reconstructed from a laser-scanned point cloud" width="743" height="353" loading="lazy" onerror="this.parentNode.remove()"></figure></li>
-        <li><h3>AI-enabled smart solar energy management</h3><span class="tag">8-month project</span>
-          <p>AI-based forecasting, optimisation and allocation of solar energy across generation, storage and the grid, with TwinEarth.ai, IISER Bhopal and GeoAI4Cities.</p></li>
-      </ul>
     </div>
   </div>
 </section>
