@@ -458,8 +458,13 @@ footer a{color:#fff}
       <div class="agentic">
         <h3>In progress: agentic AI software</h3>
         <p>We are building software that takes a place name or a short request and does the 3D work for you. Search a place, and it runs AI models on the satellite image and builds a 3D twin you can rotate and download.</p>
-        <video id="agentic-video" src="twinearth-agentic-ai.mp4" poster="twinearth-agentic-ai.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Demo of the TwinEarth.ai agentic software: searching for Bhopal, running models on the satellite image and building a 3D twin"></video>
+        <video class="auto-video" src="twinearth-agentic-ai.mp4" poster="twinearth-agentic-ai.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Demo of the TwinEarth.ai agentic software: searching for Bhopal, running models on the satellite image and building a 3D twin"></video>
         <p class="try">Try it: <a href="https://twinearth-ai.vercel.app" target="_blank" rel="noopener">twinearth-ai.vercel.app</a></p>
+      </div>
+      <div class="agentic">
+        <h3>In progress: desktop software for 3D city scans</h3>
+        <p>We are also building a desktop app for exploring large 3D scans. In this recording it shows a city mesh with 38 million triangles, then a point cloud with 132 million points.</p>
+        <video class="auto-video" src="twinearth-desktop-software.mp4" poster="twinearth-desktop-software.jpg" width="1280" height="716" muted loop playsinline controls preload="none" aria-label="Screen recording of the TwinEarth desktop software moving through a 3D city mesh and a dense point cloud"></video>
       </div>
     </div>
   </div>
@@ -644,19 +649,18 @@ footer a{color:#fff}
     setInterval(function(){if(playing&&inView&&!hover&&!document.hidden&&!track.contains(document.activeElement)&&all().length>1)go(i+1)},4500);
   });
 
-  // TwinEarth demo video: plays by itself (muted) while on screen, stays paused if the visitor pauses it
-  var vid=document.getElementById("agentic-video");
-  if(vid&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){
+  // TwinEarth videos: each plays by itself (muted) while on screen, and stays paused if the visitor pauses it
+  if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.querySelectorAll(".auto-video").forEach(function(vid){
     var auto=false,userPaused=false;
     vid.addEventListener("pause",function(){if(!auto)userPaused=true;auto=false});
     vid.addEventListener("play",function(){userPaused=false});
-    var startVid=function(){if(userPaused||!vid.paused)return;var p=vid.play();if(p&&p.catch)p.catch(function(){})};
+    function startVid(){if(userPaused||!vid.paused)return;var p=vid.play();if(p&&p.catch)p.catch(function(){})}
     if("IntersectionObserver" in window)new IntersectionObserver(function(e){
       if(e[e.length-1].isIntersecting)startVid();
       else if(!vid.paused){auto=true;vid.pause()}
     },{threshold:.4}).observe(vid);
     else startVid();
-  }
+  });
 
   // Active nav link
   if("IntersectionObserver" in window){
