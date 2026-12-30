@@ -107,7 +107,8 @@ section.block:last-of-type{border-bottom:0}
 .paper .venue{display:inline-block;background:var(--teal-soft);color:var(--teal);font-weight:600;font-size:14px;padding:4px 10px;border-radius:5px;margin-bottom:14px}
 .paper h3{font-size:clamp(21px,2.3vw,26px);line-height:1.25;margin:0 0 12px;letter-spacing:-.01em}
 .paper p{margin:0 0 10px;color:var(--ink-2);max-width:84ch}
-.paper .authors{font-size:15px;color:var(--muted);margin:0}
+.paper .authors{font-size:15px;color:var(--muted);margin:0;max-width:none}
+.paper .facts+.authors{margin-top:24px}
 .paper-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:15px;font-weight:600}
 .cite{margin-top:14px;font-size:15px}
 .cite summary{cursor:pointer;color:var(--ink-2);font-weight:600}
@@ -141,6 +142,8 @@ section.block:last-of-type{border-bottom:0}
 .slide{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;scroll-snap-stop:always}
 .slide .g-open img{aspect-ratio:16/10;max-height:max(420px,calc(100vh - 140px));object-fit:contain;background:#fff;padding:10px}
 .slide.photo .g-open img{object-fit:cover;padding:0}
+.slide.dark .g-open img{background:#000}
+.slider.wide .g-open img{aspect-ratio:2/1}
 .slide .g-open:focus-visible{outline-offset:-3px}
 .slide figcaption{font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45;max-width:72ch}
 .slide-bar{display:flex;align-items:center;gap:8px;margin-top:10px}
@@ -242,6 +245,8 @@ footer a{color:#fff}
   .work .tag{align-self:start}
   .year{grid-template-columns:1fr;gap:6px}
   .startup{padding:26px}
+  .paper{padding:22px 20px}
+  .slider.wide .g-open img{aspect-ratio:3/2}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header.site,.scan,form.msg,.more-btn{display:none}.hero{background:none;color:#000}.year.extra{display:grid}}
@@ -316,7 +321,7 @@ footer a{color:#fff}
 
 <section class="block" id="research">
   <div class="wrap head">
-    <h2>Research<small>Papers from the GeoAI4Cities Lab.</small></h2>
+    <h2>Research<small>Papers from the GeoAI4Cities Lab. Select an image to enlarge it.</small></h2>
     <div>
       <article class="paper" id="adaptivepointsplat">
         <span class="venue">Under review</span>
@@ -334,15 +339,72 @@ footer a{color:#fff}
       </article>
       <article class="paper">
         <span class="venue">ACM SIGSPATIAL 2026 · Full paper</span>
-        <h3>Translating Diffusion-Based Image Editing to LiDAR Point Clouds for Critical Edge Case Generation in Autonomous Driving Systems</h3>
-        <p>A practical framework for generating the rare scenes that autonomous vehicles must handle safely. It carries diffusion-based image editing over to LiDAR through range-view representations and semantic-mask-guided edits.</p>
-        <p class="authors">With Suchetan G U and Dr. Vaibhav Kumar. Accepted in the Applications Track (CORE-A, 31.5% acceptance rate).</p>
+        <h3>Translating Diffusion Based Image Editing to LiDAR Point Clouds for Critical Edge Case Generation in Autonomous Driving Systems</h3>
+        <p>Self-driving systems must handle rare, dangerous moments, such as a car suddenly blocking the road, but real LiDAR datasets hardly ever contain them. This work creates those scenes by editing real LiDAR scans, without a simulator or ready-made 3D car models.</p>
+        <div class="slider wide" role="group" aria-roledescription="slideshow" aria-label="Figures from the LiDAR editing paper">
+          <div class="track">
+            <figure class="slide dark"><button class="g-open" type="button" data-full aria-label="Enlarge: generated road obstructions"><img src="lidar-edit-obstructions.jpg" alt="Three LiDAR scans seen from above: the original street, the same street with a car placed diagonally across the lane, and with a car directly in front" width="1800" height="596" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Left: the original scan. Middle and right: a generated car blocks the road, first diagonally and then head-on.</figcaption></figure>
+            <figure class="slide dark"><button class="g-open" type="button" data-full aria-label="Enlarge: generated collision"><img src="lidar-edit-collision.jpg" alt="Four LiDAR scans in sequence. The first shows a clear road; in the next three, two generated cars collide in front of the vehicle" width="1800" height="446" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>A clear road (far left) becomes a collision between two generated cars.</figcaption></figure>
+            <figure class="slide dark"><button class="g-open" type="button" data-full aria-label="Enlarge: generated crossing car"><img src="lidar-edit-crossing.jpg" alt="Three LiDAR scans in sequence showing a generated car moving across a dashed reference line in front of the vehicle" width="1800" height="614" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>A generated car drives across the road in front of the vehicle. The dashed line is a fixed reference.</figcaption></figure>
+            <figure class="slide dark"><button class="g-open" type="button" data-full aria-label="Enlarge: generated traffic"><img src="lidar-edit-traffic.jpg" alt="Two street scans on the left and the same two streets with three generated cars each on the right" width="1022" height="1027" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Original scans (left), and the same streets after cars are added one at a time (right).</figcaption></figure>
+            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: method diagram"><img src="lidar-edit-pipeline.jpg" alt="Diagram: a point cloud is projected to a range image, masked, encoded, filled in by a conditional diffusion model, decoded and turned back into a point cloud" width="1900" height="935" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The full method, from the input scan to the edited scan.</figcaption></figure>
+          </div>
+          <div class="slide-bar" hidden>
+            <button type="button" class="s-prev" aria-label="Previous image"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="s-count"></span>
+            <button type="button" class="s-next" aria-label="Next image"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="s-play">Pause</button>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>How it works</dt><dd>Each scan is turned into a 2D range image. A mask sets where a car should appear, its size and its direction. A diffusion model fills in the mask, and the image is turned back into a 3D point cloud.</dd></div>
+          <div><dt>Why it looks real</dt><dd>Every edit starts from a real scan, so new cars follow the scan lines around them. The model also generates realistic intensity, such as bright licence plates and darker tyres and windows.</dd></div>
+          <div><dt>Results</dt><dd>Tested on KITTI-360. Shaping the mask as a convex hull and focusing training on the edited area both improve quality. The full method lowers the CD error to 8.4, from 20.1 without the convex hull.</dd></div>
+        </dl>
+        <p class="authors">Suchetan G. Uppur, Hemant, Vaibhav Kumar. SIGSPATIAL 2026, Riverside, California. Applications Track (CORE-A, 31.5% acceptance rate). Figures from the paper, CC BY-NC-ND 4.0.</p>
+        <div class="paper-links">
+          <a href="https://doi.org/10.1145/3841645.3843288" target="_blank" rel="noopener">DOI: 10.1145/3841645.3843288</a>
+        </div>
+        <details class="cite"><summary>Cite this paper</summary>
+<pre>@inproceedings{uppur2026translating,
+  title     = {Translating Diffusion Based Image Editing to LiDAR Point
+               Clouds for Critical Edge Case Generation in Autonomous
+               Driving Systems},
+  author    = {Uppur, Suchetan G. and Hemant and Kumar, Vaibhav},
+  booktitle = {The 34th ACM International Conference on Advances in
+               Geographic Information Systems (SIGSPATIAL '26)},
+  year      = {2026},
+  address   = {Riverside, CA, USA},
+  publisher = {ACM},
+  numpages  = {11},
+  doi       = {10.1145/3841645.3843288}
+}</pre>
+        </details>
       </article>
       <article class="paper">
         <span class="venue">IEEE IGARSS 2025 · Brisbane</span>
         <h3>Vid2Pos: Gaussian Splatting Approach for Localization in Outdoor Environments Using Lidar Point Clouds</h3>
-        <p>Vid2Pos finds an exact location from ordinary video by matching it against a 3D LiDAR map. It handles heavy point-cloud data efficiently, builds high-fidelity point clouds from video with Gaussian splatting, and matches them robustly to LiDAR, improving accuracy in dense, dynamic outdoor scenes.</p>
-        <p class="authors">Hemant, Shivam Chopra, Vaibhav Kumar. IGARSS 2025, IEEE International Geoscience and Remote Sensing Symposium, pp. 6311–6315.</p>
+        <p>Vid2Pos finds where a video was filmed by matching it against a 3D LiDAR map. It is aimed at places where GPS is weak or missing.</p>
+        <div class="slider wide" role="group" aria-roledescription="slideshow" aria-label="Figures from the Vid2Pos paper">
+          <div class="track">
+            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: Vid2Pos method"><img src="vid2pos-pipeline.jpg" alt="Diagram in three steps: video frames become a refined point cloud, the LiDAR map is divided into blocks, and matching the two gives the predicted position" width="1900" height="631" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The three steps: build a clean point cloud from the video, split the LiDAR map into blocks, then match them.</figcaption></figure>
+            <figure class="slide dark"><button class="g-open" type="button" data-full aria-label="Enlarge: LiDAR map blocks"><img src="vid2pos-blocks.jpg" alt="Six LiDAR map blocks numbered 53, 54, 56, 57, 58 and 59. Block 56, part of a tall building, has a red outline" width="1880" height="888" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>The six map blocks compared in the test. The red outline marks the correct one, Block 56.</figcaption></figure>
+            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: point clouds from video"><img src="vid2pos-point-clouds.jpg" alt="Three point clouds of the same building front, labelled a, b and c" width="2000" height="408" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Point clouds built from the video: (a) before cleaning, (b) after cleaning, and (c) cleaned with only 1,000 training iterations.</figcaption></figure>
+            <figure class="slide"><button class="g-open" type="button" data-full aria-label="Enlarge: matching scores"><img src="vid2pos-score.jpg" alt="Line chart of structure-aware similarity score for each block. All three lines peak at Block 56" width="845" height="480" loading="lazy" onerror="this.closest('figure').remove()"></button><figcaption>Structure-aware similarity score for each block. The correct one, Block 56, is highest in all three settings.</figcaption></figure>
+          </div>
+          <div class="slide-bar" hidden>
+            <button type="button" class="s-prev" aria-label="Previous image"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <span class="s-count"></span>
+            <button type="button" class="s-next" aria-label="Next image"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="s-play">Pause</button>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>How it works</dt><dd>3D Gaussian Splatting turns the video frames into a point cloud, and outlier removal cleans it. The LiDAR map is split into numbered blocks, and the block most similar to the video gives the position.</dd></div>
+          <div><dt>Test</dt><dd>A building at IISER Bhopal was mapped with a terrestrial laser scanner and split into 98 blocks. A video of its front was compared with the six closest blocks.</dd></div>
+          <div><dt>Results</dt><dd>The correct block had the highest overall score in every setting, and cleaning the point cloud widened its lead. With 1,000 iterations, a comparable point cloud takes 2 to 3 minutes.</dd></div>
+        </dl>
+        <p class="authors">Hemant, Shivam Chopra, Vaibhav Kumar. IGARSS 2025, IEEE International Geoscience and Remote Sensing Symposium, pp. 6311–6315. Figures © 2025 IEEE.</p>
         <div class="paper-links">
           <a href="https://ieeexplore.ieee.org/document/11242592" target="_blank" rel="noopener">Read on IEEE Xplore</a>
           <a href="https://doi.org/10.1109/IGARSS55030.2025.11242592" target="_blank" rel="noopener">DOI: 10.1109/IGARSS55030.2025.11242592</a>
