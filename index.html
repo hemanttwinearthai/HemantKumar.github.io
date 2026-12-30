@@ -161,6 +161,13 @@ section.block:last-of-type{border-bottom:0}
 .milestones b{display:block;font-weight:600;color:#fff}
 .milestones span{color:#a9b7bd;font-size:15px}
 
+.agentic{grid-column:1/-1;border-top:1px solid #34505c;padding-top:32px}
+.agentic h3{font-size:24px}
+.agentic p{max-width:66ch}
+.agentic video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#05080f;margin-top:20px}
+.agentic .try{margin:16px 0 0}
+.agentic a{overflow-wrap:anywhere}
+
 /* Achievements */
 .years{display:grid;gap:0}
 .year{display:grid;grid-template-columns:90px minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--line)}
@@ -448,6 +455,12 @@ footer a{color:#fff}
         <li><b>2026 · SIG-3 grant</b><span>For an AI-based system for urban heat estimation and planning</span></li>
         <li><b>2026 · ₹5 lakh funding</b><span>Genesis EIR 3.0, AIC RNTU Foundation with MeitY Startup Hub</span></li>
       </ul>
+      <div class="agentic">
+        <h3>In progress: agentic AI software</h3>
+        <p>We are building software that takes a place name or a short request and does the 3D work for you. Search a place, and it runs AI models on the satellite image and builds a 3D twin you can rotate and download.</p>
+        <video id="agentic-video" src="twinearth-agentic-ai.mp4" poster="twinearth-agentic-ai.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Demo of the TwinEarth.ai agentic software: searching for Bhopal, running models on the satellite image and building a 3D twin"></video>
+        <p class="try">Try it: <a href="https://twinearth-ai.vercel.app" target="_blank" rel="noopener">twinearth-ai.vercel.app</a></p>
+      </div>
     </div>
   </div>
 </section>
@@ -630,6 +643,20 @@ footer a{color:#fff}
     show();
     setInterval(function(){if(playing&&inView&&!hover&&!document.hidden&&!track.contains(document.activeElement)&&all().length>1)go(i+1)},4500);
   });
+
+  // TwinEarth demo video: plays by itself (muted) while on screen, stays paused if the visitor pauses it
+  var vid=document.getElementById("agentic-video");
+  if(vid&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){
+    var auto=false,userPaused=false;
+    vid.addEventListener("pause",function(){if(!auto)userPaused=true;auto=false});
+    vid.addEventListener("play",function(){userPaused=false});
+    var startVid=function(){if(userPaused||!vid.paused)return;var p=vid.play();if(p&&p.catch)p.catch(function(){})};
+    if("IntersectionObserver" in window)new IntersectionObserver(function(e){
+      if(e[e.length-1].isIntersecting)startVid();
+      else if(!vid.paused){auto=true;vid.pause()}
+    },{threshold:.4}).observe(vid);
+    else startVid();
+  }
 
   // Active nav link
   if("IntersectionObserver" in window){
