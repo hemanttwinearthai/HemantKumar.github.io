@@ -332,17 +332,6 @@ footer a{color:#fff}
       </article>
 
       <article class="proj">
-        <h3>Multispectral 3D reconstruction and scene understanding</h3>
-        <p class="collab">In collaboration with Gyanaranjan Samal</p>
-        <p>This project builds 3D models that carry spectral information as well as shape. Drone images in visible, red-edge and near-infrared light are brought together in one 3D scene, using 3D volumetric techniques.</p>
-        <figure class="proj-fig"><video class="auto-video" src="multispectral-video.mp4" poster="multispectral-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. A drone photographs the city in blue, green, red, red-edge and near-infrared light. Trees that are dark in red turn bright in near-infrared. Building and tree heights appear in 3D. The goal is one 3D scene that keeps shape and spectrum together."></video><figcaption>From drone photos in five bands towards one 3D scene. The brightness chart is measured from these photos and is not calibrated.</figcaption></figure>
-        <dl class="facts">
-          <div><dt>Focus</dt><dd>Consistency between bands, accurate geometry, and spectral values that hold from one viewpoint to the next.</dd></div>
-          <div><dt>Uses</dt><dd>Urban vegetation assessment, precision agriculture, ecological monitoring and sustainable urban planning.</dd></div>
-        </dl>
-      </article>
-
-      <article class="proj">
         <h3>3D plants from RGB and near-infrared cameras</h3>
         <p class="collab">In collaboration with Chirayu Sakarkar</p>
         <p>Plants are hard to model in 3D when the light is poor, such as at dawn or dusk, under a canopy or indoors. Leaves reflect near-infrared (NIR) strongly, so NIR cameras are often expected to help. Before building anything new, this project tests that claim: does NIR really improve 3D geometry in low light?</p>
@@ -351,6 +340,17 @@ footer a{color:#fff}
         <dl class="facts">
           <div><dt>Early findings</dt><dd>Darkness damages 3D mainly by breaking camera-pose estimation. In simulated darkness, NIR alone fails before RGB, and adding NIR to RGB brings no measurable gain.</dd></div>
           <div><dt>Next</dt><dd>A real low-light capture with both cameras, to check whether this holds on real dark NIR images. The long-term goal is Gaussian-splatting models of vegetation.</dd></div>
+        </dl>
+      </article>
+
+      <article class="proj">
+        <h3>Multispectral splatting for tree generation and feature extraction for biomass prediction</h3>
+        <p class="collab">In collaboration with Gyanaranjan Samal</p>
+        <p>This project builds 3D models that carry spectral information as well as shape. Drone images in visible, red-edge and near-infrared light are brought together in one 3D scene, using 3D volumetric techniques.</p>
+        <figure class="proj-fig"><video class="auto-video" src="multispectral-video.mp4" poster="multispectral-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. A drone photographs the city in blue, green, red, red-edge and near-infrared light. Trees that are dark in red turn bright in near-infrared. Building and tree heights appear in 3D. The goal is one 3D scene that keeps shape and spectrum together."></video><figcaption>From drone photos in five bands towards one 3D scene. The brightness chart is measured from these photos and is not calibrated.</figcaption></figure>
+        <dl class="facts">
+          <div><dt>Focus</dt><dd>Consistency between bands, accurate geometry, and spectral values that hold from one viewpoint to the next.</dd></div>
+          <div><dt>Uses</dt><dd>Urban vegetation assessment, precision agriculture, ecological monitoring and sustainable urban planning.</dd></div>
         </dl>
       </article>
 
