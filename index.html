@@ -6,7 +6,7 @@
 <title>Hemant Kumar — GeoAI, LiDAR and 3D vision</title>
 <meta name="description" content="Hemant Kumar is a PhD researcher at the GeoAI4Cities Lab, IISER Bhopal, working on LiDAR point clouds, 3D scene understanding and geospatial AI, and founder of TwinEarth.ai.">
 <meta property="og:title" content="Hemant Kumar — GeoAI, LiDAR and 3D vision">
-<meta property="og:description" content="PhD researcher at IISER Bhopal and Co-founder of TwinEarth.ai.">
+<meta property="og:description" content="PhD researcher at IISER Bhopal and founder of TwinEarth.ai.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#14212b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314212b'/%3E%3Ccircle cx='9' cy='22' r='2' fill='%232e8b87'/%3E%3Ccircle cx='16' cy='15' r='2' fill='%239bc53d'/%3E%3Ccircle cx='23' cy='9' r='2' fill='%23f2c14e'/%3E%3C/svg%3E">
@@ -89,20 +89,9 @@ section.block:last-of-type{border-bottom:0}
 .head h2{font-size:clamp(28px,3vw,36px);line-height:1.15;letter-spacing:-.015em;margin:0;font-weight:700}
 .head h2 small{display:block;font-size:16px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:8px;line-height:1.5}
 
-/* Focus areas */
-.head.with-photo{grid-template-columns:260px minmax(0,1fr);gap:32px 40px}
-.side{display:contents}
-.side h2{grid-column:1/-1}
-.desk{width:100%;height:auto;max-width:260px;aspect-ratio:1/1;object-fit:cover;object-position:30% 30%;border-radius:var(--radius)}
 .product{margin:6px 0 18px;background:#fff;border-radius:8px;padding:10px}
 .product img{width:100%;height:auto}
 .product figcaption{color:var(--muted);font-size:13px;margin-top:6px}
-.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
-.area{padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
-.area:nth-child(odd){border-right:1px solid var(--line)}
-.area:nth-child(even){padding-left:24px}
-.area h3{margin:0 0 4px;font-size:18px;font-weight:600}
-.area p{margin:0;color:var(--muted);font-size:15.5px}
 
 /* Featured paper */
 .paper{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:var(--radius);padding:28px 30px;margin-bottom:36px}
@@ -238,15 +227,12 @@ footer a{color:#fff}
   nav.main ul{flex-direction:column;padding:8px 16px 16px}
   nav.main a{display:block;padding:12px}
   .hero .wrap{padding-top:36px;padding-bottom:84px}
-  .head,.head.with-photo{grid-template-columns:minmax(0,1fr);gap:24px}
-  .desk{max-width:220px}
+  .head{grid-template-columns:minmax(0,1fr);gap:24px}
   .startup,.contact{grid-template-columns:1fr}
   .slide .g-open img{aspect-ratio:4/3}
   section.block{padding:64px 0}
 }
 @media (max-width:760px){
-  .areas{grid-template-columns:1fr}
-  .area:nth-child(odd),.area:nth-child(even){padding:18px 0;border-right:0}
   .work li{grid-template-columns:1fr}
   .work .tag{align-self:start}
   .year{grid-template-columns:1fr;gap:6px}
@@ -287,10 +273,10 @@ footer a{color:#fff}
     <div class="hero-text">
       <div class="who">
         <img class="avatar" src="hemant-avatar.jpg" alt="Hemant Kumar" width="64" height="64" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='profile.jpeg'}else{this.outerHTML='<div class=&quot;avatar avatar-fallback&quot; aria-hidden=&quot;true&quot;>HK</div>'}">
-        <p><strong>Hemant Kumar</strong>PhD researcher, IISER Bhopal<br>Co-Founder, TwinEarth.ai</p>
+        <p><strong>Hemant Kumar</strong>PhD researcher, IISER Bhopal<br>Founder, TwinEarth.ai</p>
       </div>
       <h1>Teaching machines to read the 3D world.</h1>
-      <p class="lede">I work on 3D scene understanding, complex surface reconstruction and generation, and Geospatial AI, focusing on point-based and volumetric 3D representations, including LiDAR point clouds and Splats. At the GeoAI4Cities Lab, Department of Data Science and Engineering, IISER Bhopal, I develop AI-driven approaches for reconstructing and understanding complex 3D environments. Through TwinEarth.AI Private Limited, I translate this research into accurate, scalable 3D models of complex structures and real-world scenes, tailored to Indian scenarios.</p>
+      <p class="lede">I work on LiDAR point clouds, 3D scene understanding and geospatial AI at the GeoAI4Cities Lab, Department of Data Science and Engineering, IISER Bhopal. Through TwinEarth.ai, I turn that research into accurate 3D models of Indian cities.</p>
       <div class="actions">
         <a class="btn btn-primary" href="mailto:hemant23@iiserb.ac.in">Email me</a>
         <a class="btn btn-ghost" id="cv-btn" href="cv.pdf" download="Hemant_Kumar_CV.pdf">Download CV</a>
@@ -301,23 +287,6 @@ footer a{color:#fff}
         <a href="https://github.com/hemanttwinearthai" target="_blank" rel="noopener">GitHub</a>
         <a href="https://geoai4cities.com/" target="_blank" rel="noopener">GeoAI4Cities Lab</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="focus">
-  <div class="wrap head with-photo">
-    <div class="side">
-      <h2>What I work on</h2>
-      <img class="desk" src="hemant-desk.jpg" alt="Hemant Kumar at his workstation in the GeoAI4Cities Lab" width="597" height="597" loading="lazy" onerror="this.remove()">
-    </div>
-    <div class="areas">
-      <div class="area"><h3>3D vision and point clouds</h3><p>Semantic and panoptic segmentation of LiDAR scans, 3D reconstruction.</p></div>
-      <div class="area"><h3>Geospatial AI</h3><p>Urban digital twins, localisation, GIS and remote sensing.</p></div>
-      <div class="area"><h3>Generative models</h3><p>Diffusion-based editing to create rare, safety-critical scenes.</p></div>
-      <div class="area"><h3>Autonomous driving</h3><p>Scene understanding and edge-case testing for perception systems.</p></div>
-      <div class="area"><h3>Urban climate</h3><p>Estimating urban heat from AI, geospatial and sensor data.</p></div>
-      <div class="area"><h3>Mathematics</h3><p>Applied mathematics, optimisation and operations research.</p></div>
     </div>
   </div>
 </section>
