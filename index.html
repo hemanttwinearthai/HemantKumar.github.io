@@ -313,19 +313,19 @@ footer a{color:#fff}
   <div class="wrap head">
     <h2>Research<small>Papers from the GeoAI4Cities Lab. Select an image to enlarge it.</small></h2>
     <div>
-      <article class="paper" id="adaptivepointsplat">
+      <article class="paper" id="surface-priors">
         <span class="venue">Under review</span>
         <h3>B-Spline Surface Priors for Aerial and Outdoor Scene Reconstruction</h3>
-        <p>3D models of cities built from drone images often have gaps, because many surfaces are plain, hidden or complex. In Gaussian splatting, those gaps become missing surfaces and floating artifacts. AdaptivePointSplat (APS) fits smooth B-spline surfaces to the point cloud and uses them to add Gaussians where coverage is thin.</p>
-        <p>Added to Scaffold-GS, APS improves PSNR by 6.71% and SSIM by 3.32%, and lowers LPIPS by 19.38%, across eight UAV benchmark scenes. It is also demonstrated on drone imagery of dense neighbourhoods and informal settlements in Bhopal.</p>
-        <figure class="proj-fig"><video class="auto-video" src="adaptivepointsplat-video.mp4" poster="adaptivepointsplat-video.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="A garden table and a tree stump, first as pictures and then as point clouds from the same camera position. New points from B-spline surfaces fill the gaps: the garden goes from 120,633 to 472,505 points and the stump from 27,675 to 107,395. Five training stages then add more points, fewer each time overall."></video><figcaption>Two outdoor scenes, first as pictures and then as point clouds from the same viewpoint. APS fills the gaps with new points (red), and training adds a few more.</figcaption></figure>
+        <p>3D models of cities built from drone images often have gaps, because many surfaces are plain, hidden or complex. In Gaussian splatting, those gaps become missing surfaces and floating artifacts. Our method fits smooth B-spline surfaces to the point cloud and uses them to add Gaussians where coverage is thin.</p>
+        <p>Added to Scaffold-GS, it improves PSNR by 6.71% and SSIM by 3.32%, and lowers LPIPS by 19.38%, across eight UAV benchmark scenes. It is also demonstrated on drone imagery of dense neighbourhoods and informal settlements in Bhopal.</p>
+        <figure class="proj-fig"><video class="auto-video" src="adaptivepointsplat-video.mp4" poster="adaptivepointsplat-video.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="A garden table and a tree stump, first as pictures and then as point clouds from the same camera position. New points from B-spline surfaces fill the gaps: the garden goes from 120,633 to 472,505 points and the stump from 27,675 to 107,395. Five training stages then add more points, fewer each time overall."></video><figcaption>Two outdoor scenes, first as pictures and then as point clouds from the same viewpoint. Our method fills the gaps with new points (red), and training adds a few more.</figcaption></figure>
         <p class="authors">Hemant, Gurudev Kumar, Chirayu Sakarkar, Vaibhav Kumar</p>
       </article>
-      <article class="paper" id="lbsh">
+      <article class="paper" id="angular-resolution">
         <span class="venue">Under review</span>
         <h3>Adaptive Angular Resolution for Directional Appearance</h3>
-        <p>3D Gaussian Splatting uses spherical harmonics (SH) to capture how colour changes with viewing angle. The same fixed basis serves every Gaussian, so when one is seen from only a few directions, much of its basis is poorly trained. Lorentz-Boosted Spherical Harmonics (LBSH) adapts the basis to the directions each Gaussian is seen from, using learnable Lorentz transformations, and keeps it orthonormal.</p>
-        <p>LBSH improves on degree-3 SH across several benchmarks, including Mip-NeRF 360, Tanks and Temples, and Deep Blending. Degree-2 LBSH improves PSNR with 29% fewer base appearance parameters, while SSIM and LPIPS improve or hold steady.</p>
+        <p>3D Gaussian Splatting uses spherical harmonics (SH) to capture how colour changes with viewing angle. The same fixed basis serves every Gaussian, so when one is seen from only a few directions, much of its basis is poorly trained. Our method adapts the basis to the directions each Gaussian is seen from, using learnable Lorentz transformations, and keeps it orthonormal.</p>
+        <p>It improves on degree-3 SH across several benchmarks, including Mip-NeRF 360, Tanks and Temples, and Deep Blending. At degree 2, it improves PSNR with 29% fewer base appearance parameters, while SSIM and LPIPS improve or hold steady.</p>
         <p class="authors">Gurudev Kumar, Hemant, Vaibhav Kumar</p>
       </article>
       <article class="paper">
@@ -449,14 +449,28 @@ footer a{color:#fff}
       </article>
 
       <article class="proj">
-        <h3>NIRSplat: 3D plants from RGB and near-infrared cameras</h3>
+        <h3>3D plants from RGB and near-infrared cameras</h3>
         <p class="collab">In collaboration with Chirayu Sakarkar</p>
-        <p>Plants are hard to model in 3D when the light is poor, such as at dawn or dusk, under a canopy or indoors. Leaves reflect near-infrared (NIR) strongly, so NIR cameras are often expected to help. Before building anything new, NIRSplat tests that claim: does NIR really improve 3D geometry in low light?</p>
+        <p>Plants are hard to model in 3D when the light is poor, such as at dawn or dusk, under a canopy or indoors. Leaves reflect near-infrared (NIR) strongly, so NIR cameras are often expected to help. Before building anything new, this project tests that claim: does NIR really improve 3D geometry in low light?</p>
         <p>I build dense 3D point clouds from RGB alone, NIR alone and both together as the light drops, and score each one against the normal-light 3D. Every test is fixed before any results are seen.</p>
-        <figure class="proj-fig"><video class="auto-video" src="nirsplat-video.mp4" poster="nirsplat-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. A plant is photographed by an RGB and a near-infrared camera at normal light, 1/30 and 1/100 of the light. RGB still gives 3D at 1/100, NIR does not. 3D accuracy is 0.94 for RGB, 0.51 for NIR and 0.94 for both at 1/30, and 0.83, none and 0.83 at 1/100. From real dark RGB photos, 3 of 5 scenes could be rebuilt."></video><figcaption>How NIRSplat tests 3D in low light, and the results so far. Darkness is simulated, except in the five real dark scenes. Photos are not brightened.</figcaption></figure>
+        <figure class="proj-fig"><video class="auto-video" src="nirsplat-video.mp4" poster="nirsplat-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. A plant is photographed by an RGB and a near-infrared camera at normal light, 1/30 and 1/100 of the light. RGB still gives 3D at 1/100, NIR does not. 3D accuracy is 0.94 for RGB, 0.51 for NIR and 0.94 for both at 1/30, and 0.83, none and 0.83 at 1/100. From real dark RGB photos, 3 of 5 scenes could be rebuilt."></video><figcaption>How this project tests 3D in low light, and the results so far. Darkness is simulated, except in the five real dark scenes. Photos are not brightened.</figcaption></figure>
         <dl class="facts">
           <div><dt>Early findings</dt><dd>Darkness damages 3D mainly by breaking camera-pose estimation. In simulated darkness, NIR alone fails before RGB, and adding NIR to RGB brings no measurable gain.</dd></div>
           <div><dt>Next</dt><dd>A real low-light capture with both cameras, to check whether this holds on real dark NIR images. The long-term goal is Gaussian-splatting models of vegetation.</dd></div>
+        </dl>
+      </article>
+
+      <article class="proj">
+        <h3>Cross-Spectral 3D Gaussian Splatting for Large-Scale and Low-Light Outdoor Scene Reconstruction</h3>
+        <p class="collab">Hemant, Vaibhav Kumar</p>
+        <p>Outdoor scenes are hard to rebuild in 3D when the light is low, because colour photos stop giving reliable camera positions. Near-infrared (NIR) photos can still work, so this project uses them to guide the 3D.</p>
+        <p>The NIR and colour point clouds are first lined up and merged. The shape of the scene is then learned from NIR photos, with a smoothing step that keeps edges sharp. Finally the shape is locked, and only the colour is learned from the colour photos.</p>
+        <figure class="proj-fig"><video class="auto-video" src="low-light-3d-video.mp4" poster="low-light-3d-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. In an evening scene, colour photos give no 3D, while near-infrared photos give 15,915 points. For a drone survey, a near-infrared and a colour point cloud are turned, matched and merged into 1,326,819 points. Shape is learned from near-infrared, then locked while colour is learned, giving new near-infrared and colour views."></video><figcaption>Real evening and drone data; the small house and tree are an illustration. Evening photos are from the RGB-NIR dataset by Kim and Baek (2025).</figcaption></figure>
+        <dl class="facts">
+          <div><dt>Low light</dt><dd>In an evening scene of 83 image pairs, colour photos gave no camera positions and no 3D points. NIR photos gave 15,915 points.</dd></div>
+          <div><dt>Results</dt><dd>Compared with standard 3D Gaussian Splatting from the same NIR camera positions, PSNR is higher on all four image sets for NIR views. For colour views it is 0.4 to 0.9 dB higher on three sets and 0.5 dB lower on the drone set.</dd></div>
+          <div><dt>New data</dt><dd>1,036 pairs of NIR and colour drone images, taken from 105 m at about 7 cm per pixel.</dd></div>
+          <div><dt>Next</dt><dd>Keep more fine texture in drone scenes, and add other bands such as red edge.</dd></div>
         </dl>
       </article>
 
