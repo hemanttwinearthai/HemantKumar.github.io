@@ -54,7 +54,14 @@ nav.main a:hover,nav.main a[aria-current="true"]{color:#fff;background:rgba(255,
 /* Hero */
 .hero{background:var(--ink);color:#fff;position:relative;overflow:hidden}
 .hero .wrap{position:relative;z-index:2;display:flex;align-items:center;min-height:min(760px,calc(100vh - 64px));padding-top:56px;padding-bottom:72px}
-.hero-text{max-width:680px}
+.hero-text{width:100%;position:relative}
+.hero-text>:not(.hero-edu){max-width:680px}
+.hero-edu{position:absolute;top:0;right:0;width:340px;padding:18px 22px 20px;border-radius:10px;background:rgba(20,33,43,.86)}
+.hero-edu p{margin:0 0 10px;font-size:20px;font-weight:700;line-height:1.2;color:#fff}
+.hero-edu ul{list-style:none;margin:0;padding:0}
+.hero-edu li{font-size:14.5px;line-height:1.45;color:#b7c4ca;padding:9px 0;border-top:1px solid rgba(255,255,255,.16)}
+.hero-edu li:last-child{padding-bottom:0}
+.hero-edu b{display:block;font-size:15.5px;font-weight:600;color:#fff}
 .who{display:flex;align-items:center;gap:14px;margin-bottom:28px}
 .avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--lime);background:#24343f;flex:none}
 .avatar-fallback{display:grid;place-items:center;font-weight:700;color:var(--lime)}
@@ -222,6 +229,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:#fff}
 
 /* Responsive */
+@media (max-width:1119px){
+  .hero-edu{position:static;width:auto;max-width:680px;margin:0 0 26px;padding:16px 20px 18px}
+}
+@media (min-width:700px) and (max-width:1119px){
+  .hero-edu ul{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:0 20px}
+  .hero-edu li{padding-bottom:0}
+}
 @media (min-width:901px) and (max-width:1060px){
   nav.main ul{gap:1px}
   nav.main a{font-size:14px;padding:8px 6px;white-space:nowrap}
@@ -272,7 +286,6 @@ footer a{color:#fff}
         <li><a href="#twinearth">TwinEarth.AI Private Limited</a></li>
         <li><a href="#achievements">Achievements</a></li>
         <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
@@ -289,6 +302,14 @@ footer a{color:#fff}
         <img class="avatar" src="hemant-avatar.jpg" alt="Hemant Kumar" width="64" height="64" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='profile.jpeg'}else{this.outerHTML='<div class=&quot;avatar avatar-fallback&quot; aria-hidden=&quot;true&quot;>HK</div>'}">
         <p><strong>Hemant Kumar</strong>PhD researcher, IISER Bhopal<br>Co-founder, TwinEarth.AI Private Limited</p>
       </div>
+      <aside class="hero-edu" id="education" aria-label="Education">
+        <p>Education</p>
+        <ul>
+          <li><b>PhD, Data Science and Engineering</b>IISER Bhopal, 2023 to present<br>Advisor: Dr. Vaibhav Kumar</li>
+          <li><b>MSc, Applied Mathematics</b>IIEST Shibpur</li>
+          <li><b>BSc, Physical Science</b>HNB Garhwal University</li>
+        </ul>
+      </aside>
       <h1>Teaching machines to read the 3D world.</h1>
       <p class="lede">I develop AI that reconstructs, generates and understands complex 3D scenes and structures at the GeoAI4Cities Lab, IISER Bhopal. Through TwinEarth.AI Private Limited, I turn this research into accurate, scalable 3D models suited to Indian settings.</p>
       <ul class="topics" aria-label="Research keywords">
@@ -576,17 +597,6 @@ footer a{color:#fff}
   <button type="button" class="lb-close">Close</button>
   <a class="lb-full" href="#" target="_blank" rel="noopener" hidden>Open full size</a>
 </dialog>
-
-<section class="block" id="education">
-  <div class="wrap head">
-    <h2>Education</h2>
-    <ul class="edu">
-      <li><h3>PhD, Data Science and Engineering</h3><p>IISER Bhopal, 2023 to present. Advisor: Dr. Vaibhav Kumar</p></li>
-      <li><h3>MSc, Applied Mathematics</h3><p>IIEST Shibpur</p></li>
-      <li><h3>BSc, Physical Science</h3><p>HNB Garhwal University</p></li>
-    </ul>
-  </div>
-</section>
 
 <section class="block" id="contact">
   <div class="wrap head">
