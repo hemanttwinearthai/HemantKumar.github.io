@@ -267,8 +267,8 @@ footer a{color:#fff}
     <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="main" id="nav" aria-label="Main">
       <ul>
-        <li><a href="#research">Research</a></li>
         <li><a href="#ongoing">Ongoing work</a></li>
+        <li><a href="#research">Research</a></li>
         <li><a href="#twinearth">TwinEarth.AI Private Limited</a></li>
         <li><a href="#achievements">Achievements</a></li>
         <li><a href="#gallery">Gallery</a></li>
@@ -309,6 +309,65 @@ footer a{color:#fff}
         <a href="https://github.com/hemanttwinearthai" target="_blank" rel="noopener">GitHub</a>
         <a href="https://geoai4cities.com/" target="_blank" rel="noopener">GeoAI4Cities Lab</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="ongoing">
+  <div class="wrap head">
+    <h2>Ongoing work<small>What I am building and testing now.</small></h2>
+    <div>
+
+      <article class="proj">
+        <h3>3D trees that sway like real trees</h3>
+        <p class="collab">In collaboration with Aman Pasi</p>
+        <p>The goal is a 3D tree that moves like the real one in the wind, not one that only looks like it. A model will learn how a tree's shape sets its weight, stiffness, wind push and damping. During training, a physics simulator sways each tree and corrects the model against the measured sway.</p>
+        <p>A new tree is then built from images as a 3D model, scaled to its real size, and put in simulated wind.</p>
+        <figure class="proj-fig"><video class="auto-video" src="tree-sway-video.mp4" poster="tree-sway-method.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. Scanned trees with measured weight and sway train a model that learns how shape sets weight, stiffness, wind push and damping. Images of a new tree become a 3D Gaussian tree, wind is added in the simulator, and its sway is compared with the real tree."></video><figcaption>The model learns from many scanned trees, then is tested on a new one. The motion is an illustration, not measured data.</figcaption></figure>
+        <dl class="facts">
+          <div><dt>Data</dt><dd>Public datasets only: laser scans from Wytham Woods (UK), Belgian trees that were scanned, cut and weighed, and sway recordings from the Motion of Trees dataset.</dd></div>
+          <div><dt>First check</dt><dd>With standard wood values and no trained model, the simulator was within 20% of the sway sensor on 8 of 11 Wytham trees, with a median error of 10%.</dd></div>
+          <div><dt>Next</dt><dd>Train the model, then test 3D Gaussian trees against Wytham trees kept out of training, with PhysGaussian as the baseline.</dd></div>
+        </dl>
+      </article>
+
+      <article class="proj">
+        <h3>Multispectral 3D reconstruction and scene understanding</h3>
+        <p class="collab">In collaboration with Gyanaranjan Samal</p>
+        <p>This project builds 3D models that carry spectral information as well as shape. Drone images in visible, red-edge and near-infrared light are brought together in one 3D scene, using 3D volumetric techniques.</p>
+        <figure class="proj-fig"><video class="auto-video" src="multispectral-video.mp4" poster="multispectral-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. A drone photographs the city in blue, green, red, red-edge and near-infrared light. Trees that are dark in red turn bright in near-infrared. Building and tree heights appear in 3D. The goal is one 3D scene that keeps shape and spectrum together."></video><figcaption>From drone photos in five bands towards one 3D scene. The brightness chart is measured from these photos and is not calibrated.</figcaption></figure>
+        <dl class="facts">
+          <div><dt>Focus</dt><dd>Consistency between bands, accurate geometry, and spectral values that hold from one viewpoint to the next.</dd></div>
+          <div><dt>Uses</dt><dd>Urban vegetation assessment, precision agriculture, ecological monitoring and sustainable urban planning.</dd></div>
+        </dl>
+      </article>
+
+      <article class="proj">
+        <h3>3D plants from RGB and near-infrared cameras</h3>
+        <p class="collab">In collaboration with Chirayu Sakarkar</p>
+        <p>Plants are hard to model in 3D when the light is poor, such as at dawn or dusk, under a canopy or indoors. Leaves reflect near-infrared (NIR) strongly, so NIR cameras are often expected to help. Before building anything new, this project tests that claim: does NIR really improve 3D geometry in low light?</p>
+        <p>I build dense 3D point clouds from RGB alone, NIR alone and both together as the light drops, and score each one against the normal-light 3D. Every test is fixed before any results are seen.</p>
+        <figure class="proj-fig"><video class="auto-video" src="nirsplat-video.mp4" poster="nirsplat-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. A plant is photographed by an RGB and a near-infrared camera at normal light, 1/30 and 1/100 of the light. RGB still gives 3D at 1/100, NIR does not. 3D accuracy is 0.94 for RGB, 0.51 for NIR and 0.94 for both at 1/30, and 0.83, none and 0.83 at 1/100. From real dark RGB photos, 3 of 5 scenes could be rebuilt."></video><figcaption>How this project tests 3D in low light, and the results so far. Darkness is simulated, except in the five real dark scenes. Photos are not brightened.</figcaption></figure>
+        <dl class="facts">
+          <div><dt>Early findings</dt><dd>Darkness damages 3D mainly by breaking camera-pose estimation. In simulated darkness, NIR alone fails before RGB, and adding NIR to RGB brings no measurable gain.</dd></div>
+          <div><dt>Next</dt><dd>A real low-light capture with both cameras, to check whether this holds on real dark NIR images. The long-term goal is Gaussian-splatting models of vegetation.</dd></div>
+        </dl>
+      </article>
+
+      <article class="proj">
+        <h3>Cross-Spectral 3D Gaussian Splatting for Large-Scale and Low-Light Outdoor Scene Reconstruction</h3>
+        <p class="collab">Hemant, Vaibhav Kumar</p>
+        <p>Outdoor scenes are hard to rebuild in 3D when the light is low, because colour photos stop giving reliable camera positions. Near-infrared (NIR) photos can still work, so this project uses them to guide the 3D.</p>
+        <p>The NIR and colour point clouds are first lined up and merged. The shape of the scene is then learned from NIR photos, with a smoothing step that keeps edges sharp. Finally the shape is locked, and only the colour is learned from the colour photos.</p>
+        <figure class="proj-fig"><video class="auto-video" src="low-light-3d-video.mp4" poster="low-light-3d-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. In an evening scene, colour photos give no 3D, while near-infrared photos give 15,915 points. For a drone survey, a near-infrared and a colour point cloud are turned, matched and merged into 1,326,819 points. Shape is learned from near-infrared, then locked while colour is learned, giving new near-infrared and colour views."></video><figcaption>Real evening and drone data; the small house and tree are an illustration. Evening photos are from the RGB-NIR dataset by Kim and Baek (2025).</figcaption></figure>
+        <dl class="facts">
+          <div><dt>Low light</dt><dd>In an evening scene of 83 image pairs, colour photos gave no camera positions and no 3D points. NIR photos gave 15,915 points.</dd></div>
+          <div><dt>Results</dt><dd>Compared with standard 3D Gaussian Splatting from the same NIR camera positions, PSNR is higher on all four image sets for NIR views. For colour views it is 0.4 to 0.9 dB higher on three sets and 0.5 dB lower on the drone set.</dd></div>
+          <div><dt>New data</dt><dd>1,036 pairs of NIR and colour drone images, taken from 105 m at about 7 cm per pixel.</dd></div>
+          <div><dt>Next</dt><dd>Keep more fine texture in drone scenes, and add other bands such as red edge.</dd></div>
+        </dl>
+      </article>
+
     </div>
   </div>
 </section>
@@ -419,65 +478,6 @@ footer a{color:#fff}
 }</pre>
         </details>
       </article>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="ongoing">
-  <div class="wrap head">
-    <h2>Ongoing work<small>What I am building and testing now.</small></h2>
-    <div>
-
-      <article class="proj">
-        <h3>3D trees that sway like real trees</h3>
-        <p class="collab">In collaboration with Aman Pasi</p>
-        <p>The goal is a 3D tree that moves like the real one in the wind, not one that only looks like it. A model will learn how a tree's shape sets its weight, stiffness, wind push and damping. During training, a physics simulator sways each tree and corrects the model against the measured sway.</p>
-        <p>A new tree is then built from images as a 3D model, scaled to its real size, and put in simulated wind.</p>
-        <figure class="proj-fig"><video class="auto-video" src="tree-sway-video.mp4" poster="tree-sway-method.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. Scanned trees with measured weight and sway train a model that learns how shape sets weight, stiffness, wind push and damping. Images of a new tree become a 3D Gaussian tree, wind is added in the simulator, and its sway is compared with the real tree."></video><figcaption>The model learns from many scanned trees, then is tested on a new one. The motion is an illustration, not measured data.</figcaption></figure>
-        <dl class="facts">
-          <div><dt>Data</dt><dd>Public datasets only: laser scans from Wytham Woods (UK), Belgian trees that were scanned, cut and weighed, and sway recordings from the Motion of Trees dataset.</dd></div>
-          <div><dt>First check</dt><dd>With standard wood values and no trained model, the simulator was within 20% of the sway sensor on 8 of 11 Wytham trees, with a median error of 10%.</dd></div>
-          <div><dt>Next</dt><dd>Train the model, then test 3D Gaussian trees against Wytham trees kept out of training, with PhysGaussian as the baseline.</dd></div>
-        </dl>
-      </article>
-
-      <article class="proj">
-        <h3>Multispectral 3D reconstruction and scene understanding</h3>
-        <p class="collab">In collaboration with Gyanaranjan Samal</p>
-        <p>This project builds 3D models that carry spectral information as well as shape. Drone images in visible, red-edge and near-infrared light are brought together in one 3D scene, using 3D volumetric techniques.</p>
-        <figure class="proj-fig"><video class="auto-video" src="multispectral-video.mp4" poster="multispectral-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. A drone photographs the city in blue, green, red, red-edge and near-infrared light. Trees that are dark in red turn bright in near-infrared. Building and tree heights appear in 3D. The goal is one 3D scene that keeps shape and spectrum together."></video><figcaption>From drone photos in five bands towards one 3D scene. The brightness chart is measured from these photos and is not calibrated.</figcaption></figure>
-        <dl class="facts">
-          <div><dt>Focus</dt><dd>Consistency between bands, accurate geometry, and spectral values that hold from one viewpoint to the next.</dd></div>
-          <div><dt>Uses</dt><dd>Urban vegetation assessment, precision agriculture, ecological monitoring and sustainable urban planning.</dd></div>
-        </dl>
-      </article>
-
-      <article class="proj">
-        <h3>3D plants from RGB and near-infrared cameras</h3>
-        <p class="collab">In collaboration with Chirayu Sakarkar</p>
-        <p>Plants are hard to model in 3D when the light is poor, such as at dawn or dusk, under a canopy or indoors. Leaves reflect near-infrared (NIR) strongly, so NIR cameras are often expected to help. Before building anything new, this project tests that claim: does NIR really improve 3D geometry in low light?</p>
-        <p>I build dense 3D point clouds from RGB alone, NIR alone and both together as the light drops, and score each one against the normal-light 3D. Every test is fixed before any results are seen.</p>
-        <figure class="proj-fig"><video class="auto-video" src="nirsplat-video.mp4" poster="nirsplat-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. A plant is photographed by an RGB and a near-infrared camera at normal light, 1/30 and 1/100 of the light. RGB still gives 3D at 1/100, NIR does not. 3D accuracy is 0.94 for RGB, 0.51 for NIR and 0.94 for both at 1/30, and 0.83, none and 0.83 at 1/100. From real dark RGB photos, 3 of 5 scenes could be rebuilt."></video><figcaption>How this project tests 3D in low light, and the results so far. Darkness is simulated, except in the five real dark scenes. Photos are not brightened.</figcaption></figure>
-        <dl class="facts">
-          <div><dt>Early findings</dt><dd>Darkness damages 3D mainly by breaking camera-pose estimation. In simulated darkness, NIR alone fails before RGB, and adding NIR to RGB brings no measurable gain.</dd></div>
-          <div><dt>Next</dt><dd>A real low-light capture with both cameras, to check whether this holds on real dark NIR images. The long-term goal is Gaussian-splatting models of vegetation.</dd></div>
-        </dl>
-      </article>
-
-      <article class="proj">
-        <h3>Cross-Spectral 3D Gaussian Splatting for Large-Scale and Low-Light Outdoor Scene Reconstruction</h3>
-        <p class="collab">Hemant, Vaibhav Kumar</p>
-        <p>Outdoor scenes are hard to rebuild in 3D when the light is low, because colour photos stop giving reliable camera positions. Near-infrared (NIR) photos can still work, so this project uses them to guide the 3D.</p>
-        <p>The NIR and colour point clouds are first lined up and merged. The shape of the scene is then learned from NIR photos, with a smoothing step that keeps edges sharp. Finally the shape is locked, and only the colour is learned from the colour photos.</p>
-        <figure class="proj-fig"><video class="auto-video" src="low-light-3d-video.mp4" poster="low-light-3d-video.jpg" width="1920" height="1080" muted loop playsinline controls preload="none" aria-label="Animated diagram. In an evening scene, colour photos give no 3D, while near-infrared photos give 15,915 points. For a drone survey, a near-infrared and a colour point cloud are turned, matched and merged into 1,326,819 points. Shape is learned from near-infrared, then locked while colour is learned, giving new near-infrared and colour views."></video><figcaption>Real evening and drone data; the small house and tree are an illustration. Evening photos are from the RGB-NIR dataset by Kim and Baek (2025).</figcaption></figure>
-        <dl class="facts">
-          <div><dt>Low light</dt><dd>In an evening scene of 83 image pairs, colour photos gave no camera positions and no 3D points. NIR photos gave 15,915 points.</dd></div>
-          <div><dt>Results</dt><dd>Compared with standard 3D Gaussian Splatting from the same NIR camera positions, PSNR is higher on all four image sets for NIR views. For colour views it is 0.4 to 0.9 dB higher on three sets and 0.5 dB lower on the drone set.</dd></div>
-          <div><dt>New data</dt><dd>1,036 pairs of NIR and colour drone images, taken from 105 m at about 7 cm per pixel.</dd></div>
-          <div><dt>Next</dt><dd>Keep more fine texture in drone scenes, and add other bands such as red edge.</dd></div>
-        </dl>
-      </article>
-
     </div>
   </div>
 </section>
