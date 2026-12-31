@@ -297,7 +297,7 @@ footer a{color:#fff}
     <div>
       <article class="paper" id="adaptivepointsplat">
         <span class="venue">Under review</span>
-        <h3>AdaptivePointSplat: B-Spline Surface Priors for Aerial and Outdoor Scene Reconstruction</h3>
+        <h3>B-Spline Surface Priors for Aerial and Outdoor Scene Reconstruction</h3>
         <p>3D models of cities built from drone images often have gaps, because many surfaces are plain, hidden or complex. In Gaussian splatting, those gaps become missing surfaces and floating artifacts. AdaptivePointSplat (APS) fits smooth B-spline surfaces to the point cloud and uses them to add Gaussians where coverage is thin.</p>
         <p>Added to Scaffold-GS, APS improves PSNR by 6.71% and SSIM by 3.32%, and lowers LPIPS by 19.38%, across eight UAV benchmark scenes. It is also demonstrated on drone imagery of dense neighbourhoods and informal settlements in Bhopal.</p>
         <figure class="proj-fig"><video class="auto-video" src="adaptivepointsplat-video.mp4" poster="adaptivepointsplat-video.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="A garden table and a tree stump, first as pictures and then as point clouds from the same camera position. New points from B-spline surfaces fill the gaps: the garden goes from 120,633 to 472,505 points and the stump from 27,675 to 107,395. Five training stages then add more points, fewer each time overall."></video><figcaption>Two outdoor scenes, first as pictures and then as point clouds from the same viewpoint. APS fills the gaps with new points (red), and training adds a few more.</figcaption></figure>
@@ -305,7 +305,7 @@ footer a{color:#fff}
       </article>
       <article class="paper" id="lbsh">
         <span class="venue">Under review</span>
-        <h3>Lorentz-Boosted Spherical Harmonics: Adaptive Angular Resolution for Directional Appearance</h3>
+        <h3>Adaptive Angular Resolution for Directional Appearance</h3>
         <p>3D Gaussian Splatting uses spherical harmonics (SH) to capture how colour changes with viewing angle. The same fixed basis serves every Gaussian, so when one is seen from only a few directions, much of its basis is poorly trained. Lorentz-Boosted Spherical Harmonics (LBSH) adapts the basis to the directions each Gaussian is seen from, using learnable Lorentz transformations, and keeps it orthonormal.</p>
         <p>LBSH improves on degree-3 SH across several benchmarks, including Mip-NeRF 360, Tanks and Temples, and Deep Blending. Degree-2 LBSH improves PSNR with 29% fewer base appearance parameters, while SSIM and LPIPS improve or hold steady.</p>
         <p class="authors">Gurudev Kumar, Hemant, Vaibhav Kumar</p>
